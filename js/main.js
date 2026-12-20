@@ -2,6 +2,42 @@
   document.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- fit fixed-size artwork to narrow screens ---------- */
+  // Each artwork is drawn at its Figma size; on smaller screens it is scaled down to the column width.
+  const FIT = [
+    ['.grid-panel', () => [560, 448], 'center'],
+    ['#stack', () => [520, 640], 'center', () => {
+      // on short phones shrink the stack so text + stack fit on screen and the section can pin
+      if (innerWidth > 1240) return Infinity;
+      const navEl = document.querySelector('.nav'), c = document.querySelector('.how__content');
+      return Math.max(220, innerHeight - (navEl ? navEl.offsetHeight : 0) - (c ? c.offsetHeight : 0) - 40 - 24);
+    }],
+    ['#chaos', () => (innerWidth <= 700 ? [520, 1200] : [1216, 520]), 'center'],
+    ['#ppanel', () => [1216, 640], 'center'],
+    ['.svc__art', () => [405, 260], 'center'],
+    ['.footer__strip', () => [1216, 138], 'left'],
+  ];
+  const fits = [];
+  FIT.forEach(([sel, size, align, maxH]) => document.querySelectorAll(sel).forEach((el) => {
+    const box = document.createElement('div');
+    box.className = 'fitbox fitbox--' + el.className.split(' ')[0];
+    el.parentNode.insertBefore(box, el); box.appendChild(el);
+    fits.push({ el, box, size, align, maxH });
+  }));
+  function layoutFit() {
+    fits.forEach(({ el, box, size, align, maxH }) => {
+      const [w, h] = size();
+      const s = Math.min(1, box.clientWidth / w, maxH ? maxH() / h : 1);
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      el.style.transformOrigin = '0 0';
+      el.style.transform = s < 1 ? `scale(${s})` : '';
+      el.style.marginLeft = align === 'center' ? Math.max(0, (box.clientWidth - w * s) / 2) + 'px' : '';
+      box.style.height = h * s + 'px';
+    });
+  }
+  layoutFit();
+  addEventListener('resize', layoutFit);
+
   /* ---------- scroll reveal ---------- */
   const io = new IntersectionObserver((es) => {
     es.forEach((e) => {
@@ -175,7 +211,10 @@
   const STEP_PX = () => Math.max(320, innerHeight * 0.6); // scroll distance per step
   let pinned = false, startY = 0, span = 0;
   function layoutPin() {
-    pinned = innerWidth > 1240;
+    layoutFit();
+    const navH0 = nav ? nav.offsetHeight : 0;
+    how.classList.remove('is-pinned');
+    pinned = innerWidth > 1240 || body.offsetHeight + navH0 + 16 <= innerHeight;
     how.classList.toggle('is-pinned', pinned);
     if (!pinned) { how.style.removeProperty('--how-span'); return; }
     const navH = nav ? nav.offsetHeight : 0;

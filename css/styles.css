@@ -316,17 +316,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 /* responsive: scale the fixed-size art, restack on small screens */
 @media (max-width:1240px){
+  .hero__visual{width:100%;max-width:560px;height:auto}
+  .hero__sub,.how__content,.how__text,.problem__top .sec-head,.products__top .sec-head{width:100%;max-width:100%}
+  .how__body>.fitbox{width:100%}
+  .chaos,.ppanel{flex:none}
+  .svc-grid .fitbox{background:var(--panel);overflow:hidden}
+  .ptabs{flex-wrap:wrap;gap:32px 24px}
+  .ptab{width:calc(50% - 12px)}
+  .ptab__line{width:100%}
+  .pcard{width:50%}
+  .qa__a p{max-width:100%}
+  .process,.cta{overflow:hidden}
   .rails{padding-left:24px;padding-right:24px}
   .hero__rails{flex-direction:column;align-items:flex-start;gap:56px;padding-top:80px;padding-bottom:80px}
   .hero__copy{width:100%;max-width:656px}
   .h-xl{font-size:clamp(44px,8vw,72px)}
   .hero__visual{margin-top:0}
-  .how__body{flex-direction:column;align-items:flex-start;gap:56px}
+  .how__body{flex-direction:column;align-items:flex-start;gap:40px}
   .problem__top,.products__top,.faq__rails{flex-direction:column;gap:32px}
   .problem__top .sec-head,.products__top .sec-head,.faq__rails .sec-head{width:100%}
   .lead,.products__btn,.faq__list{width:100%;padding-top:0}
   .products__btn{justify-content:flex-start;padding:0}
-  .svc-grid{width:100%;grid-template-columns:repeat(2,1fr)}
+  .svc-grid{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{min-width:0}
   .steps{width:100%;flex-wrap:wrap}
   .pcard{width:50%}
   .process__rails{height:auto;padding-bottom:96px}
@@ -342,9 +354,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   .scalebox{transform-origin:top left}
 }
 @media (max-width:700px){
+  .rails{padding-top:64px;padding-bottom:64px;padding-left:20px;padding-right:20px}
+  .nav__rails{padding-top:14px;padding-bottom:14px}
+  .nav .btn{height:36px;padding:0 16px;font-size:14px}
+  .h-xl{font-size:40px}
+  .h-md{font-size:22px}
+  .lead,.cta__lead{font-size:16px}
+  .hero__rails{padding-top:48px;padding-bottom:56px;gap:40px}
+  .hero__cta{flex-wrap:wrap}
+  .how__rails,.services__rails,.process__rails{gap:40px}
+  /* problem artwork: phone, sheet and email on top, hub in the middle, receipts below */
+  .chaos .chaos__flow{display:none}
+  .chaos .chaos__hub{left:170px;top:520px}
+  .chaos .chaos__rings{left:-348px;top:350px}
+  .chaos .receipts{left:49px;top:735px}
+  .chaos{background:linear-gradient(180deg,#e6e6e1 0%,#e6e6e1 40%,#f5f5f3 70%,#f5f5f3 100%)}
+  .footer__cols{flex-direction:column;gap:32px}
+  .footer__brand,.footer__col{width:100%}
+  .qa__a p{width:auto!important;max-width:100%}
+  .qa__q{font-size:16px;line-height:1.3}
+  .cta__btns{flex-wrap:wrap}
   .h-lg{font-size:36px}
-  .svc-grid{grid-template-columns:1fr}
-  .pcard{width:100%}
+  .svc-grid{grid-template-columns:minmax(0,1fr)}
+  .pcard{width:100%;height:270px}
+  .pcard__text{top:64px;width:calc(100% - 48px)}
+  .pcard__bar{top:140px;width:100%}
+  .pcard .h-tab{top:176px}
+  .pcard__icon{left:auto;right:24px;top:172px}
   .fit__grid{grid-template-columns:1fr}
   .ptabs{flex-wrap:wrap}
   .ptab{width:100%}
@@ -352,7 +388,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   .how__text{width:100%}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;animation-delay:0s!important;scroll-behavior:auto!important}
   [data-hero-in]{opacity:1;transform:none}
 }
 
