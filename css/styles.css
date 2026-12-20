@@ -321,8 +321,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   .how__body>.fitbox{width:100%}
   .chaos,.ppanel{flex:none}
   .svc-grid .fitbox{background:var(--panel);overflow:hidden}
-  .ptabs{flex-wrap:wrap;gap:32px 24px}
-  .ptab{width:calc(50% - 12px)}
+  .ptabs{flex-wrap:nowrap;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+  .ptabs::-webkit-scrollbar{display:none}
+  .ptab{flex:0 0 min(300px,78%);width:auto;scroll-snap-align:start}
+  .how .stack__tag{display:none}
   .ptab__line{width:100%}
   .pcard{width:50%}
   .qa__a p{max-width:100%}
@@ -342,9 +344,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   .steps{width:100%;flex-wrap:wrap}
   .pcard{width:50%}
   .process__rails{height:auto;padding-bottom:96px}
-  .fit__grid{width:100%;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
+  .fit__grid{width:100%;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto;gap:16px}
   .fph,.fhub{display:none}
-  .fit__grid .fcard{min-height:260px}
+  .fit__grid .fcard{min-height:0}
+  .fcard .ibox{margin-bottom:24px}
   .cta__rails{flex-direction:column;align-items:flex-start;gap:32px}
   .cta__copy,.cta__lead{width:100%}
   .footer__cols{flex-wrap:wrap}
@@ -382,8 +385,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
   .pcard .h-tab{top:176px}
   .pcard__icon{left:auto;right:24px;top:172px}
   .fit__grid{grid-template-columns:1fr}
-  .ptabs{flex-wrap:wrap}
-  .ptab{width:100%}
+  .ptabs{margin-right:-20px;padding-right:20px}
+  .steps{border:none;gap:12px}
+  .pcard{border:1px solid #2a2a30;border-radius:12px}
   .ptab__line{width:100%}
   .how__text{width:100%}
 }

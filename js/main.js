@@ -6,7 +6,7 @@
   // Each artwork is drawn at its Figma size; on smaller screens it is scaled down to the column width.
   const FIT = [
     ['.grid-panel', () => [560, 448], 'center'],
-    ['#stack', () => [520, 640], 'center', () => {
+    ['#stack', () => (innerWidth > 1240 ? [520, 640] : [360, 640]), 'center', () => {
       // on short phones shrink the stack so text + stack fit on screen and the section can pin
       if (innerWidth > 1240) return Infinity;
       const navEl = document.querySelector('.nav'), c = document.querySelector('.how__content');
@@ -211,6 +211,13 @@
   const STEP_PX = () => Math.max(320, innerHeight * 0.6); // scroll distance per step
   let pinned = false, startY = 0, span = 0;
   function layoutPin() {
+    // reserve room for the longest step text so the layout doesn't jump between steps
+    content.style.minHeight = '';
+    const cur = [kicker.textContent, title.textContent, text.textContent];
+    let maxC = 0;
+    STEPS.forEach((st) => { kicker.textContent = st[0]; title.textContent = st[1]; text.textContent = st[2]; maxC = Math.max(maxC, content.offsetHeight); });
+    [kicker.textContent, title.textContent, text.textContent] = cur;
+    content.style.minHeight = maxC + 'px';
     layoutFit();
     const navH0 = nav ? nav.offsetHeight : 0;
     how.classList.remove('is-pinned');
@@ -241,7 +248,8 @@
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', layoutPin);
   addEventListener('load', layoutPin);
-  if (document.fonts) document.fonts.ready.then(layoutPin);
+  if (document.fonts) { document.fonts.ready.then(layoutPin); document.fonts.addEventListener('loadingdone', () => requestAnimationFrame(layoutPin)); }
+  setTimeout(layoutPin, 1200);
   layoutPin();
 
   /* ---------- problem visual ---------- */
