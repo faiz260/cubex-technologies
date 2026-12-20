@@ -90,16 +90,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 
 /* how it works */
 .how__rails{display:flex;flex-direction:column;gap:72px}
+.how.is-pinned .how__body{position:sticky;top:var(--how-top,0px)}
+.how.is-pinned .how__rails::after{content:"";flex:none;height:var(--how-span,0px);margin-top:-72px}
 .how__body{display:flex;align-items:center;gap:176px}
 .how__content{width:520px;display:flex;flex-direction:column;gap:16px}
 .how__content>*{transition:opacity .35s ease,transform .45s var(--ease)}
 .how__content.is-swap>.how__kicker,.how__content.is-swap>.h-md,.how__content.is-swap>.how__text{opacity:0;transform:translateY(10px)}
 .how__kicker{font-size:11px;line-height:1.4;color:var(--blue)}
 .how__text{font-size:16px;line-height:1.4;color:var(--text);width:460px;min-height:70px}
-.how__pager{display:flex;gap:8px;margin-top:20px}
-.how__pager button{width:40px;height:28px;border-radius:999px;border:1px solid #d8d8d3;font-size:11px;color:var(--text);transition:all .25s}
-.how__pager button:hover{border-color:var(--blue);color:var(--blue)}
-.how__pager button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
 .stack{position:relative;width:520px;height:640px;flex:none}
 .stack__guide{position:absolute;width:1px;height:406px;margin-left:-.5px;max-width:none}
 .layer{position:absolute;left:10px;width:340px;height:190px;transition:transform .8s var(--ease)}

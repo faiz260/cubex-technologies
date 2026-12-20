@@ -149,16 +149,14 @@
   const kicker = document.getElementById('stepKicker'), title = document.getElementById('stepTitle'), text = document.getElementById('stepText');
   const layers = [...stack.querySelectorAll('.layer')].sort((a, b) => a.dataset.layer - b.dataset.layer);
   const tags = [...stack.querySelectorAll('.stack__tag')];
-  const pagers = [...document.querySelectorAll('.how__pager button')];
-  let step = -1, timer = 0, swapT = 0;
+  let step = -1, swapT = 0;
 
-  function setStep(i, user) {
+  function setStep(i) {
     if (i === step) return;
     const first = step === -1;
     step = i;
     layers.forEach((l, k) => l.classList.toggle('is-active', k === i));
     tags.forEach((t, k) => t.classList.toggle('is-active', k === i));
-    pagers.forEach((p, k) => { p.classList.toggle('is-active', k === i); p.setAttribute('aria-selected', k === i); });
     const apply = () => {
       kicker.textContent = STEPS[i][0]; title.textContent = STEPS[i][1]; text.textContent = STEPS[i][2];
       content.classList.remove('is-swap');
@@ -166,18 +164,46 @@
     clearTimeout(swapT);
     if (first || reduce) apply();
     else { content.classList.add('is-swap'); swapT = setTimeout(apply, 260); }
-    if (user) restartAuto();
   }
-  const restartAuto = () => {
-    clearInterval(timer);
-    if (reduce) return;
-    timer = setInterval(() => setStep((step + 1) % 4), 4500);
-  };
-  tags.forEach((t) => t.addEventListener('click', () => setStep(+t.dataset.step, true)));
-  pagers.forEach((p) => p.addEventListener('click', () => setStep(+p.dataset.step, true)));
   setStep(0);
-  // run the auto-advance only while the section is on screen
-  new IntersectionObserver(([e]) => { e.isIntersecting ? restartAuto() : clearInterval(timer); }, { threshold: 0.35 }).observe(stack);
+
+  // Pinned scroll: the section sticks while the user scrolls through the four steps,
+  // then releases to the next section. Desktop layout only; smaller screens use the tags.
+  const how = document.getElementById('how');
+  const body = how.querySelector('.how__body');
+  const nav = document.querySelector('.nav');
+  const STEP_PX = () => Math.max(320, innerHeight * 0.6); // scroll distance per step
+  let pinned = false, startY = 0, span = 0;
+  function layoutPin() {
+    pinned = innerWidth > 1240;
+    how.classList.toggle('is-pinned', pinned);
+    if (!pinned) { how.style.removeProperty('--how-span'); return; }
+    const navH = nav ? nav.offsetHeight : 0;
+    // centre the stack and copy in the space below the nav while pinned
+    const top = Math.round(navH + Math.max(0, (innerHeight - navH - body.offsetHeight) / 2));
+    span = STEP_PX() * 4;
+    how.style.setProperty('--how-top', top + 'px');
+    how.style.setProperty('--how-span', span + 'px');
+    how.classList.remove('is-pinned'); // measure the unpinned position
+    startY = body.getBoundingClientRect().top + scrollY - top;
+    how.classList.add('is-pinned');
+    onScroll();
+  }
+  function onScroll() {
+    if (!pinned) return;
+    const p = Math.min(1, Math.max(0, (scrollY - startY) / span));
+    setStep(Math.min(3, Math.floor(p * 4)));
+  }
+  tags.forEach((t) => t.addEventListener('click', () => {
+    const i = +t.dataset.step;
+    if (!pinned) return setStep(i);
+    scrollTo({ top: startY + (span * (i + 0.5)) / 4, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', layoutPin);
+  addEventListener('load', layoutPin);
+  if (document.fonts) document.fonts.ready.then(layoutPin);
+  layoutPin();
 
   /* ---------- problem visual ---------- */
   const chaos = document.getElementById('chaos');
