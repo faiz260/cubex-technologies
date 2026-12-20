@@ -58,8 +58,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .logo{display:flex;align-items:center;gap:4.667px}
 .logo__mark{width:38.262px;height:42px}
 .logo__text{display:flex;flex-direction:column;gap:6.222px;color:#000}
-.logo__text b{font-size:30.333px;font-weight:500}
-.logo__text i{font-size:15.556px;font-weight:300;font-style:normal}
+.logo__text b{font-size:30.333px;font-weight:500;line-height:22px}
+.logo__text i{font-size:15.556px;font-weight:300;font-style:normal;line-height:11px}
 .nav__links{display:flex;gap:36px;font-size:15px;line-height:1.55;color:var(--text)}
 .nav__links a{position:relative;transition:color .2s}
 .nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
@@ -266,8 +266,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .fhub__rings{position:absolute;left:52px;top:7px;width:176px;height:176px}
 .fhub__rings .fhub__arc{transform-origin:88px 88px;animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.fhub__disc{position:absolute;left:88px;top:43px;width:104px;height:104px;border-radius:50%;background:#fff;border:1px solid #9dbbff;box-shadow:0 8px 20px rgba(0,82,223,.18),inset 0 -4px 10px rgba(0,82,223,.08)}
-.fhub__cube{position:absolute;left:112px;top:64px;width:55px;height:62px;animation:cubeFloat 4.5s ease-in-out infinite}
+.fhub__disc{position:absolute;left:88px;top:43px;width:104px;height:104px;border-radius:50%;background:#fff;border:1.5px solid #9dbbff;box-shadow:0 10px 22px -4px rgba(13,26,64,.25),inset 0 3px 6px #fff}
+.fhub__cube{position:absolute;left:111.8px;top:63.7px;width:56.49px;height:62.79px;animation:cubeFloat 4.5s ease-in-out infinite}
 
 /* faq */
 .faq__rails{display:flex;gap:96px}
