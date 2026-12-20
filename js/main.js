@@ -77,7 +77,7 @@
   cells.forEach(draw);
 
   function setCount() {
-    countEl.textContent = String(placed.size).padStart(2, '0');
+    if (countEl) countEl.textContent = String(placed.size).padStart(2, '0');
   }
 
   // easing loops
@@ -130,7 +130,7 @@
     setCount();
     kick();
   });
-  document.getElementById('blockClear').addEventListener('click', (e) => {
+  document.getElementById('blockClear')?.addEventListener('click', (e) => {
     e.stopPropagation();
     placed.clear();
     cells.forEach((c) => { c.drop = 0; c.vel = 0; c._dirty = true; draw(c); });
@@ -207,16 +207,23 @@
 
   /* ---------- problem visual ---------- */
   const chaos = document.getElementById('chaos');
-  new IntersectionObserver(([e]) => {
+  new IntersectionObserver(([e], obs) => {
     if (!e.isIntersecting) return;
-    chaos.classList.add('in');
+    obs.disconnect();
+    chaos.querySelectorAll('.receipts .tile').forEach((t, i) => (t.style.transitionDelay = 1.6 + i * 0.12 + 's'));
+    chaos.querySelectorAll('.rrow').forEach((r, i) => (r.style.transitionDelay = 2 + i * 0.15 + 's'));
+    chaos.querySelectorAll('.bubble').forEach((b, i) => (b.style.transitionDelay = 0.5 + i * 0.15 + 's'));
+    chaos.classList.add('go');
     chaos.querySelectorAll('[data-count]').forEach((b) => {
       const to = +b.dataset.count; if (reduce) return;
-      const t0 = performance.now();
-      const f = (t) => { const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
-      requestAnimationFrame(f);
+      b.textContent = '0';
+      setTimeout(() => {
+        const t0 = performance.now();
+        const f = (t) => { const k = Math.min(1, (t - t0) / 1100); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+        requestAnimationFrame(f);
+      }, 1700);
     });
-  }, { threshold: 0.3 }).observe(chaos);
+  }, { threshold: 0.35 }).observe(chaos);
 
   /* ---------- products tabs ---------- */
   const tabs = [...document.querySelectorAll('.ptab')];
