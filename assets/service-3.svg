@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="198" height="173" viewBox="0 0 198 173" fill="none" ><polygon points="59.0,110.0 99.0,130.0 99.0,170.0 59.0,150.0" fill="#F1F1EF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="139.0,110.0 99.0,130.0 99.0,170.0 139.0,150.0" fill="#E2E2E0" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="99.0,90.0 139.0,110.0 99.0,130.0 59.0,110.0" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="59.0,82.0 99.0,102.0 99.0,142.0 59.0,122.0" fill="#F1F1EF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="139.0,82.0 99.0,102.0 99.0,142.0 139.0,122.0" fill="#E2E2E0" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="99.0,62.0 139.0,82.0 99.0,102.0 59.0,82.0" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="59.0,54.0 99.0,74.0 99.0,114.0 59.0,94.0" fill="#0052DF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="139.0,54.0 99.0,74.0 99.0,114.0 139.0,94.0" fill="#003794" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="99.0,34.0 139.0,54.0 99.0,74.0 59.0,54.0" fill="#4C8DFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg width="198" height="173" viewBox="0 0 198 173" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon" clip-path="url(#clip1_179_5409)">
+<g id="Cubes" clip-path="url(#clip2_179_5409)">
+<path id="Vector" d="M36.0948 52.2L70.4748 72L36.0948 91.7999L1.71484 72L36.0948 52.2Z" fill="white" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_2" d="M1.71484 72L36.0948 91.8V131.4L1.71484 111.6V72Z" fill="#F0F0EE" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_3" d="M36.0938 91.8L70.4738 72V111.6L36.0938 131.4V91.8Z" fill="#DFDFDB" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_4" d="M70.4738 72L104.674 91.8L70.4738 111.6L36.0938 91.8L70.4738 72Z" fill="#4C86EA" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_5" d="M36.0938 91.8L70.4738 111.6V151.2L36.0938 131.4V91.8Z" fill="#0052DF" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_6" d="M70.4727 111.6L104.673 91.8V131.4L70.4727 151.2V111.6Z" fill="#003794" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_7" d="M104.673 91.8L139.053 111.6L104.673 131.4L70.4727 111.6L104.673 91.8Z" fill="white" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_8" d="M70.4727 111.6L104.673 131.4V171L70.4727 151.2V111.6Z" fill="#F0F0EE" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_9" d="M104.674 131.4L139.054 111.6V151.2L104.674 171V131.4Z" fill="#DFDFDB" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_179_5409">
+<path d="M-943.113 -19.4H272.887V843.6H-943.113V-19.4Z" fill="white"/>
+</clipPath>
+<clipPath id="clip1_179_5409">
+<rect width="198" height="172.8" fill="white"/>
+</clipPath>
+<clipPath id="clip2_179_5409">
+<rect width="140.774" height="122.4" fill="white" transform="translate(0 50.4)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1216" height="520" viewBox="0 0 1216 520" fill="none" ><circle cx="607" cy="261" r="120" stroke="#0B0B0D" stroke-opacity="0.12"/><circle cx="607" cy="261" r="190" stroke="#0B0B0D" stroke-opacity="0.09"/><circle cx="607" cy="261" r="270" stroke="#0B0B0D" stroke-opacity="0.07"/><circle cx="607" cy="261" r="360" stroke="#0B0B0D" stroke-opacity="0.05"/><circle cx="607" cy="261" r="460" stroke="#0B0B0D" stroke-opacity="0.04"/></svg>
+<svg preserveAspectRatio="none" overflow="visible" width="1216" height="520" viewBox="0 0 1216 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rings">
+<path id="Vector" d="M718 260C718 320.751 668.751 370 608 370C547.249 370 498 320.751 498 260C498 199.249 547.249 150 608 150C668.751 150 718 199.249 718 260Z" stroke-width="1.5" stroke="#0A56E0" stroke-opacity="0.28"/>
+<path id="Vector_2" d="M758 260C758 342.843 690.843 410 608 410C525.157 410 458 342.843 458 260C458 177.157 525.157 110 608 110C690.843 110 758 177.157 758 260Z" stroke-width="1.5" stroke="#0A56E0" stroke-opacity="0.18"/>
+<path id="Vector_3" d="M798 260C798 364.934 712.934 450 608 450C503.066 450 418 364.934 418 260C418 155.066 503.066 70 608 70C712.934 70 798 155.066 798 260Z" stroke-width="1.5" stroke="#0A56E0" stroke-opacity="0.1"/>
+<path id="Vector_4" d="M838 260C838 387.025 735.025 490 608 490C480.975 490 378 387.025 378 260C378 132.975 480.975 30 608 30C735.025 30 838 132.975 838 260Z" stroke-width="1.5" stroke="#0A56E0" stroke-opacity="0.06"/>
+</g>
+</svg>

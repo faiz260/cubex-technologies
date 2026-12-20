@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="90.332" height="104" viewBox="0 0 90.332 104" fill="none" ><polygon points="1.0,23.1 45.2,45.2 45.2,89.3 1.0,67.2" fill="#F1F1EF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="89.3,23.1 45.2,45.2 45.2,89.3 89.3,67.2" fill="#E2E2E0" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="45.2,1.0 89.3,23.1 45.2,45.2 1.0,23.1" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg preserveAspectRatio="none" overflow="visible" width="90.332" height="104" viewBox="0 0 90.332 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cubes">
+<path id="Vector" d="M30.444 18L59.844 35L30.444 52L1.044 35L30.444 18Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_2" d="M1.044 35L30.444 52V86L1.044 69V35Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_3" d="M30.444 52L59.844 35V69L30.444 86V52Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_4" d="M59.844 35L89.344 52L59.844 69L30.444 52L59.844 35Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_5" d="M30.444 52L59.844 69V103L30.444 86V52Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_6" d="M59.844 69L89.344 52V86L59.844 103V69Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_7" d="M59.844 1L89.344 18L59.844 35L30.444 18L59.844 1Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_8" d="M30.444 18L59.844 35V69L30.444 52V18Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_9" d="M59.844 35L89.344 18V52L59.844 69V35Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+</g>
+</svg>

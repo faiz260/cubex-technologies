@@ -149,7 +149,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .mail__b{top:28px;font-size:14px;color:var(--ink)}
 .chaos__hub{left:517px;top:169px;width:180px;height:180px}
 .chaos__hub .hub{position:absolute;left:-16.67%;top:-11.11%;width:133.34%;height:133.33%}
-.chaos__hub .cube{position:absolute;left:46px;top:41px;width:88px;height:98px;transition:transform .5s var(--ease)}
+.chaos__hub .cube{position:absolute;left:45.1px;top:45.8px;width:89.8px;height:99.8px;transition:transform .5s var(--ease)}
 .chaos.in .chaos__hub .cube{animation:cubeFloat 4.5s ease-in-out infinite}
 @keyframes cubeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .receipts{left:759px;top:33px;width:420px;height:452px;background:#fff;border:1px solid #d6e2fa;border-radius:16px;box-shadow:0 2px 6px #0b0b0d0f,0 24px 48px #0a56e029;overflow:hidden;transform:translateX(30px);opacity:0;transition:opacity .8s .3s,transform 1s .3s var(--ease)}
@@ -241,8 +241,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .pcard__bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .9s var(--ease)}
 .pcard.is-active .pcard__bar i{width:100%}
 .pcard .h-tab{top:292px;color:#fff;white-space:nowrap}
-.pcard__icon{left:193.6px;top:358.4px;width:66.286px;height:57.6px;transition:transform .6s var(--ease)}
-.pcard__icon--tall{top:339.68px;height:76.32px}
+.pcard__icon{left:193.6px;top:341.12px;width:86.4px;height:74.88px;transition:transform .6s var(--ease)}
+.pcard__icon--tall{}
 .pcard:hover .pcard__icon{transform:translateY(-8px)}
 
 /* fit */

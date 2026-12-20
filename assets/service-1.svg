@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="198" height="173" viewBox="0 0 198 173" fill="none" ><polygon points="55.0,62.0 99.0,84.0 99.0,128.0 55.0,106.0" fill="#0052DF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="143.0,62.0 99.0,84.0 99.0,128.0 143.0,106.0" fill="#003794" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="99.0,40.0 143.0,62.0 99.0,84.0 55.0,62.0" fill="#4C8DFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="55.0,32.0 99.0,54.0 99.0,98.0 55.0,76.0" fill="#F1F1EF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="143.0,32.0 99.0,54.0 99.0,98.0 143.0,76.0" fill="#E2E2E0" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="99.0,10.0 143.0,32.0 99.0,54.0 55.0,32.0" fill="#FFFFFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg width="198" height="172" viewBox="0 0 198 172" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon" clip-path="url(#clip2_179_5409)">
+<g id="Cubes">
+<path id="Vector" d="M36.0948 90.4L70.4748 110.2L36.0948 130L1.71484 110.2L36.0948 90.4Z" fill="#4C86EA" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_2" d="M1.71484 110.2L36.0948 130V169.6L1.71484 149.8V110.2Z" fill="#0052DF" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_3" d="M36.0938 130L70.4738 110.2V149.8L36.0938 169.6V130Z" fill="#003794" stroke-width="1.8" stroke-linejoin="round" stroke="#0B0B0D"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_179_5409">
+<path d="M-166.906 -1H1049.09V862H-166.906V-1Z" fill="white"/>
+</clipPath>
+<clipPath id="clip1_179_5409">
+<rect width="404" height="260" fill="white" transform="translate(-165.906)"/>
+</clipPath>
+<clipPath id="clip2_179_5409">
+<rect width="198" height="172.8" fill="white" transform="translate(0 -1.40002)"/>
+</clipPath>
+</defs>
+</svg>

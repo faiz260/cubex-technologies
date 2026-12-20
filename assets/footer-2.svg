@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="60.888" height="104" viewBox="0 0 60.888 104" fill="none" ><polygon points="1.0,29.4 30.4,44.1 30.4,73.6 1.0,58.8" fill="#0052DF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="59.9,29.4 30.4,44.1 30.4,73.6 59.9,58.8" fill="#003794" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="30.4,14.7 59.9,29.4 30.4,44.1 1.0,29.4" fill="#4C8DFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg preserveAspectRatio="none" overflow="visible" width="60.888" height="104" viewBox="0 0 60.888 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cubes" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M30.444 35L59.844 52L30.444 69L1.044 52L30.444 35Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_2" d="M1.044 52L30.444 69V103L1.044 86V52Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_3" d="M30.444 69L59.844 52V86L30.444 103V69Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_4" d="M30.444 1L59.844 18L30.444 35L1.044 18L30.444 1Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_5" d="M1.044 18L30.444 35V69L1.044 52V18Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_6" d="M30.444 35L59.844 18V52L30.444 69V35Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="60.888" height="104" fill="white"/>
+</clipPath>
+</defs>
+</svg>

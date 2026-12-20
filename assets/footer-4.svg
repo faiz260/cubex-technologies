@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="119.776" height="104" viewBox="0 0 119.776 104" fill="none" ><polygon points="1.0,30.4 59.9,59.9 59.9,118.8 1.0,89.3" fill="#0052DF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="118.8,30.4 59.9,59.9 59.9,118.8 118.8,89.3" fill="#003794" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/><polygon points="59.9,1.0 118.8,30.4 59.9,59.9 1.0,30.4" fill="#4C8DFF" stroke="#0B0B0D" stroke-width="1" stroke-linejoin="round"/></svg>
+<svg preserveAspectRatio="none" overflow="visible" width="119.776" height="104" viewBox="0 0 119.776 104" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cubes" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M59.888 1L89.288 18L59.888 35L30.488 18L59.888 1Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_2" d="M30.488 18L59.888 35V69L30.488 52V18Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_3" d="M59.888 35L89.288 18V52L59.888 69V35Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_4" d="M89.288 18L118.788 35L89.288 52L59.888 35L89.288 18Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_5" d="M59.888 35L89.288 52V86L59.888 69V35Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_6" d="M89.288 52L118.788 35V69L89.288 86V52Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_7" d="M30.488 18L59.888 35L30.488 52L0.987998 35L30.488 18Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_8" d="M0.987998 35L30.488 52V86L0.987998 69V35Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_9" d="M30.488 52L59.888 35V69L30.488 86V52Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_10" d="M59.888 35L89.288 52L59.888 69L30.488 52L59.888 35Z" fill="white" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_11" d="M30.488 52L59.888 69V103L30.488 86V52Z" fill="#F0F0EE" stroke-linejoin="round" stroke="#0B0B0D"/>
+<path id="Vector_12" d="M59.888 69L89.288 52V86L59.888 103V69Z" fill="#DFDFDB" stroke-linejoin="round" stroke="#0B0B0D"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="119.776" height="104" fill="white"/>
+</clipPath>
+</defs>
+</svg>

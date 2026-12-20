@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="88" height="98" viewBox="0 0 88 98" fill="none" ><polygon points="2.0,22.0 44.0,43.0 44.0,85.0 2.0,64.0" fill="#0052DF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/><polygon points="86.0,22.0 44.0,43.0 44.0,85.0 86.0,64.0" fill="#003794" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/><polygon points="44.0,1.0 86.0,22.0 44.0,43.0 2.0,22.0" fill="#4C8DFF" stroke="#0B0B0D" stroke-width="1.2" stroke-linejoin="round"/></svg>
+<svg preserveAspectRatio="none" overflow="visible" width="89.8011" height="99.815" viewBox="0 0 89.8011 99.815" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cubex cube">
+<path id="Vector" d="M44.9005 0.504295L88.9005 25.1443L44.9005 49.7843L0.900526 25.1443L44.9005 0.504295Z" fill="#4C86EA" stroke-width="0.88" stroke="#0B0B0D"/>
+<path id="Vector_2" d="M0.900526 25.1443L44.9005 49.7843V99.0643L0.900526 74.4243V25.1443Z" fill="#0052DF" stroke-width="0.88" stroke="#0B0B0D"/>
+<path id="Vector_3" d="M44.9005 49.7843L88.9005 25.1443V74.4243L44.9005 99.0643V49.7843Z" fill="#003794" stroke-width="0.88" stroke="#0B0B0D"/>
+</g>
+</svg>
