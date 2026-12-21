@@ -2,6 +2,18 @@
   document.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- wide screens: scale the whole 1440 design up (zoom is set in <head>) ---------- */
+  if (window.cubexZoom) addEventListener('resize', window.cubexZoom);
+  const zoom = () => parseFloat(document.documentElement.style.zoom) || 1;
+  // Chrome/Firefox report element rects in screen px under zoom, Safari in CSS px; this maps a rect value to screen px
+  const rectK = () => {
+    const z = zoom(), n = document.querySelector('.nav');
+    if (z === 1 || !n || !n.offsetHeight) return 1;
+    const r = n.getBoundingClientRect().height / n.offsetHeight;
+    return Math.abs(r - z) < Math.abs(r - 1) ? 1 : z;
+  };
+  const navCss = () => { const n = document.querySelector('.nav'); return n ? n.offsetHeight : 0; };
+
   /* ---------- fit fixed-size artwork to narrow screens ---------- */
   // Each artwork is drawn at its Figma size; on smaller screens it is scaled down to the column width.
   const FIT = [
@@ -16,6 +28,7 @@
     ['#ppanel', () => [1216, 640], 'center'],
     ['.svc__art', () => [405, 260], 'center'],
     ['.footer__strip', () => [1216, 138], 'left'],
+    ['.fit__grid', () => (innerWidth > 1240 ? [1112, 792] : null), 'center', () => innerHeight / zoom() - navCss() - 32],
   ];
   const fits = [];
   FIT.forEach(([sel, size, align, maxH]) => document.querySelectorAll(sel).forEach((el) => {
@@ -26,7 +39,9 @@
   }));
   function layoutFit() {
     fits.forEach(({ el, box, size, align, maxH }) => {
-      const [w, h] = size();
+      const sz = size();
+      if (!sz) { el.style.width = el.style.height = el.style.transform = el.style.marginLeft = ''; box.style.height = ''; return; }
+      const [w, h] = sz;
       const s = Math.min(1, box.clientWidth / w, maxH ? maxH() / h : 1);
       el.style.width = w + 'px'; el.style.height = h + 'px';
       el.style.transformOrigin = '0 0';
@@ -209,7 +224,7 @@
   const body = how.querySelector('.how__body');
   const nav = document.querySelector('.nav');
   const STEP_PX = () => Math.max(320, innerHeight * 0.6); // scroll distance per step
-  let pinned = false, startY = 0, span = 0;
+  let pinned = false, startY = 0, span = 0, afterPin = () => {};
   function layoutPin() {
     // reserve room for the longest step text so the layout doesn't jump between steps
     content.style.minHeight = '';
@@ -219,21 +234,22 @@
     [kicker.textContent, title.textContent, text.textContent] = cur;
     content.style.minHeight = maxC + 'px';
     layoutFit();
-    const navH0 = nav ? nav.offsetHeight : 0;
+    const navH0 = nav ? nav.offsetHeight : 0, Z = zoom(), vh = innerHeight / Z;
     how.classList.remove('is-pinned');
-    pinned = innerWidth > 1240 || body.offsetHeight + navH0 + 16 <= innerHeight;
+    pinned = innerWidth > 1240 || body.offsetHeight + navH0 + 16 <= vh;
     how.classList.toggle('is-pinned', pinned);
-    if (!pinned) { how.style.removeProperty('--how-span'); return; }
+    if (!pinned) { how.style.removeProperty('--how-span'); afterPin(); return; }
     const navH = nav ? nav.offsetHeight : 0;
     // centre the stack and copy in the space below the nav while pinned
-    const top = Math.round(navH + Math.max(0, (innerHeight - navH - body.offsetHeight) / 2));
-    span = STEP_PX() * 4;
+    const top = Math.round(navH + Math.max(0, (vh - navH - body.offsetHeight) / 2));
+    span = STEP_PX() * 4; // screen px of scrolling
     how.style.setProperty('--how-top', top + 'px');
-    how.style.setProperty('--how-span', span + 'px');
+    how.style.setProperty('--how-span', span / Z + 'px');
     how.classList.remove('is-pinned'); // measure the unpinned position
-    startY = body.getBoundingClientRect().top + scrollY - top;
+    startY = body.getBoundingClientRect().top * rectK() + scrollY - top * Z;
     how.classList.add('is-pinned');
     onScroll();
+    afterPin(); // the next section moves when this one's scroll length changes
   }
   function onScroll() {
     if (!pinned) return;
@@ -251,6 +267,37 @@
   if (document.fonts) { document.fonts.ready.then(layoutPin); document.fonts.addEventListener('loadingdone', () => requestAnimationFrame(layoutPin)); }
   setTimeout(layoutPin, 1200);
   layoutPin();
+
+  /* ---------- who we build for: pinned, cards rise in one per scroll step ---------- */
+  const fit = document.querySelector('.fit');
+  const fitBox = fit.querySelector('.fitbox--fit__grid');
+  const fcards = [...fit.querySelectorAll('.fcard')];
+  let fitPinned = false, fitStart = 0, fitSpan = 0, fitShown = -1;
+  function layoutFitPin() {
+    fit.classList.remove('is-pinned');
+    fitPinned = innerWidth > 1240 && !!fitBox;
+    if (!fitPinned) { fcards.forEach((c) => c.classList.remove('is-up')); fitShown = -1; return; }
+    const Z = zoom(), vh = innerHeight / Z, navH = navCss();
+    const top = Math.round(navH + Math.max(0, (vh - navH - fitBox.offsetHeight) / 2));
+    fitSpan = STEP_PX() * 4; // card 1 rises as the grid pins, then one card per step, then a hold with all four
+    fit.style.setProperty('--fit-top', top + 'px');
+    fit.style.setProperty('--fit-span', fitSpan / Z + 'px');
+    fitStart = fitBox.getBoundingClientRect().top * rectK() + scrollY - top * Z;
+    fit.classList.add('is-pinned');
+    fitShown = -1;
+    onFitScroll();
+  }
+  function onFitScroll() {
+    if (!fitPinned) return;
+    const p = (scrollY - fitStart) / fitSpan;
+    const n = p < -0.02 ? 0 : Math.min(4, Math.floor(p * 4 + 0.02) + 1);
+    if (n === fitShown) return;
+    fitShown = n;
+    fcards.forEach((c, i) => c.classList.toggle('is-up', i < n));
+  }
+  addEventListener('scroll', onFitScroll, { passive: true });
+  afterPin = layoutFitPin;
+  layoutFitPin();
 
   /* ---------- problem visual ---------- */
   const chaos = document.getElementById('chaos');
