@@ -263,8 +263,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .fit__grid>.fph--h:last-of-type,.fit__grid>.fcard+.fph--v:last-child{}
 .fit__grid .fph--v:nth-child(8){background:linear-gradient(0deg,rgba(245,245,243,.95),rgba(245,245,243,0))}
 .fit__grid .fph--h:nth-child(6){background:linear-gradient(270deg,rgba(245,245,243,.95),rgba(245,245,243,0))}
-.fhub{position:relative;background:#fff;border:1px solid #e8e9ed;border-radius:16px;overflow:hidden}
-.fhub__in{position:absolute;left:50%;top:50%;width:280px;height:190px;margin:-95px 0 0 -140px;transform:scale(1.25)}
+.fhub{position:relative;overflow:visible}
+.fhub__in{position:absolute;left:50%;top:50%;width:280px;height:190px;margin:-95px 0 0 -140px;transform:scale(1.55)}
 .fhub__rings{position:absolute;left:52px;top:7px;width:176px;height:176px}
 .fhub__rings .fhub__arc{transform-origin:88px 88px;animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
