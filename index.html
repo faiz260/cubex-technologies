@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
 <script>(function(){function z(){var Z=Math.max(1,Math.min(innerWidth/1440,innerHeight/800,1.5));document.documentElement.style.zoom=Z>1.01?Z:''}z();window.cubexZoom=z})();</script>
-<link rel="stylesheet" href="css/styles.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 <body>
 
@@ -36,21 +36,18 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__fade" aria-hidden="true"></div>
+  <svg class="hero__tiles" id="heroTiles" role="img" aria-label="Isometric tiles. Hover a tile to lift it, click to drop a block on it."></svg>
   <div class="rails hero__rails">
-    <div class="hero__copy">
+    <div class="hero__copy" id="heroCopy">
       <div class="label" data-hero-in="0"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>AI SYSTEMS COMPANY · DUBAI</span></div>
       <h1 class="h-xl" data-hero-in="1"><span>Let AI handle the busywork.</span> <span class="dim">You handle the business.</span></h1>
       <p class="hero__sub" data-hero-in="2">AI handles your repetitive work. Your team approves what matters.</p>
       <div class="hero__cta" data-hero-in="3">
         <a class="btn btn--primary" href="#contact">Get free AI plan</a>
         <a class="btn btn--secondary" href="https://wa.me/971559231575" rel="noopener">Chat on WhatsApp</a>
-      </div>
-    </div>
-    <div class="hero__visual">
-      <div class="grid-panel" id="blockGrid" aria-label="Interactive block grid. Hover a tile and click to place a block.">
-        <div class="grid-panel__lines" aria-hidden="true"></div>
-        <div class="grid-panel__stage" id="blockStage"></div>
       </div>
     </div>
   </div>
@@ -307,6 +304,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=11" defer></script>
+<script src="js/main.js?v=12" defer></script>
 </body>
 </html>

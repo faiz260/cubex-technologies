@@ -17,7 +17,6 @@
   /* ---------- fit fixed-size artwork to narrow screens ---------- */
   // Each artwork is drawn at its Figma size; on smaller screens it is scaled down to the column width.
   const FIT = [
-    ['.grid-panel', () => [560, 448], 'center'],
     ['#stack', () => (innerWidth > 1240 ? [520, 640] : [360, 640]), 'center', () => {
       // on short phones shrink the stack so text + stack fit on screen and the section can pin
       if (innerWidth > 1240) return Infinity;
@@ -68,125 +67,171 @@
   });
   document.querySelectorAll('[data-reveal-group] > *').forEach((el, i) => (el.style.transitionDelay = (i % 3) * 90 + 'ms'));
 
-  /* ---------- hero block grid ---------- */
-  const SVG = 'http://www.w3.org/2000/svg';
-  const W = 32, H = 18, T = 4, CUBE = 34, N = 8, ORX = 280, ORY = 96;
-  const stage = document.getElementById('blockStage');
-  const countEl = document.getElementById('blockCount');
-  const cells = [];
-  const placed = new Set(['3,3', '4,3', '3,4', '2,2']);
-  let hover = null;
+  /* ---------- hero: scattered isometric tiles ---------- */
+  // Tiles sit on an isometric lattice around the centred copy. They bob gently on their own,
+  // spring up on hover, and catch a falling block on click (click again to lift it off).
+  (() => {
+    const hero = document.getElementById('hero'), svg = document.getElementById('heroTiles');
+    const copy = document.getElementById('heroCopy'), bg = hero && hero.querySelector('.hero__bg');
+    if (!hero || !svg || !copy) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = { top: '#FFFFFF', left: '#F1F1EF', right: '#E2E2E0', line: '#0B0B0D', bTop: '#5C6CFF', bLeft: '#2337FF', bRight: '#1520B8', bLine: '#0A1070' };
+    const mk = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const P = (pts) => pts.map((p) => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+    let tiles = [], placed = null, raf = 0, visible = true, t0 = performance.now(), last = t0, geo = null;
 
-  const C = {
-    top: '#FFFFFF', left: '#F1F1EF', right: '#E2E2E0', stroke: '#0B0B0D', hov: '#EEF1FF',
-    bTop: '#5C6CFF', bLeft: '#2337FF', bRight: '#1520B8', bStroke: '#0A1070',
-  };
-  const mk = (n, a) => { const e = document.createElementNS(SVG, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-  const poly = (pts, fill, stroke) => mk('polygon', { points: pts.map((p) => p.join(',')).join(' '), fill, stroke, 'stroke-width': 1, 'stroke-linejoin': 'round' });
-
-  // diamond with half-width W*s, half-height H*s centred at (cx,cy); slab of thickness t beneath it
-  function slab(g, cx, cy, s, t, top, left, right, stroke, lift = 0) {
-    const w = W * s, h = H * s, y = cy - lift;
-    g.appendChild(poly([[cx - w, y], [cx, y + h], [cx, y + h + t], [cx - w, y + t]], left, stroke));
-    g.appendChild(poly([[cx + w, y], [cx, y + h], [cx, y + h + t], [cx + w, y + t]], right, stroke));
-    g.appendChild(poly([[cx, y - h], [cx + w, y], [cx, y + h], [cx - w, y]], top, stroke));
-  }
-
-  const svg = mk('svg', { width: 560, height: 448, viewBox: '0 0 560 448', style: 'position:absolute;inset:0;overflow:visible;pointer-events:none' });
-  stage.appendChild(svg);
-
-  const order = [];
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) order.push([r, c]);
-  order.sort((a, b) => a[0] + a[1] - (b[0] + b[1]) || a[0] - b[0]);
-
-  const lift = {}; // animated vertical lift for hover per cell
-  order.forEach(([r, c], i) => {
-    const g = mk('g', { class: 'gtile' });
-    g.style.setProperty('--d', (r + c) * 0.03 + 's');
-    g.setAttribute('style', `--d:${(r + c) * 0.03}s;animation:tileIn .7s cubic-bezier(.22,.8,.24,1) both;animation-delay:${(r + c) * 0.03}s;transform-box:fill-box`);
-    g.style.width = 'auto'; g.style.height = 'auto'; g.style.position = 'static';
-    svg.appendChild(g);
-    cells.push({ r, c, g, cx: ORX + (c - r) * W, cy: ORY + (r + c) * H, lift: 0, target: 0, drop: 0, key: r + ',' + c });
-  });
-
-  function draw(cell) {
-    const { g, cx, cy, key } = cell;
-    g.textContent = '';
-    const s = 0.94;
-    if (placed.has(key)) {
-      const y = cy - cell.drop; // tile surface y; cube rises above it
-      const w = W * s, h = H * s, yt = y - CUBE;
-      g.appendChild(poly([[cx - w, yt], [cx, yt + h], [cx, y + h], [cx - w, y]], C.bLeft, C.bStroke));
-      g.appendChild(poly([[cx + w, yt], [cx, yt + h], [cx, y + h], [cx + w, y]], C.bRight, C.bStroke));
-      g.appendChild(poly([[cx, yt - h], [cx + w, yt], [cx, yt + h], [cx - w, yt]], C.bTop, C.bStroke));
-      g.removeAttribute('transform');
-    } else {
-      g.removeAttribute('transform');
-      slab(g, cx, cy, s, T + cell.lift * 0.35, cell.target ? C.hov : C.top, C.left, C.right, C.stroke, cell.lift);
+    function cubeEl(g) {
+      const { w, h, cube } = geo, cw = w * 0.62, ch = h * 0.62;
+      const el = mk('g', { class: 'cube' });
+      el.append(
+        mk('ellipse', { class: 'shadow', cx: 0, cy: h * 0.15, rx: cw * 1.05, ry: ch * 1.05, fill: '#0b0b0d', opacity: 0 }),
+        mk('g', { class: 'body' }),
+      );
+      el.lastChild.append(
+        mk('polygon', { points: P([[-cw, -cube], [0, ch - cube], [0, ch], [-cw, 0]]), fill: C.bLeft, stroke: C.bLine, 'stroke-linejoin': 'round' }),
+        mk('polygon', { points: P([[cw, -cube], [0, ch - cube], [0, ch], [cw, 0]]), fill: C.bRight, stroke: C.bLine, 'stroke-linejoin': 'round' }),
+        mk('polygon', { points: P([[0, -ch - cube], [cw, -cube], [0, ch - cube], [-cw, -cube]]), fill: C.bTop, stroke: C.bLine, 'stroke-linejoin': 'round' }),
+      );
+      g.appendChild(el);
+      return el;
     }
-  }
-  cells.forEach(draw);
 
-  function setCount() {
-    if (countEl) countEl.textContent = String(placed.size).padStart(2, '0');
-  }
-
-  // easing loops
-  let raf = 0;
-  function tick() {
-    let busy = false;
-    cells.forEach((cell) => {
-      const dl = cell.target - cell.lift;
-      if (Math.abs(dl) > 0.05) { cell.lift += dl * 0.28; busy = true; } else cell.lift = cell.target;
-      if (cell.drop !== 0 || cell.vel) {
-        // bouncy drop: spring toward 0
-        cell.vel = (cell.vel || 0) - cell.drop * 0.22;
-        cell.vel *= 0.78;
-        cell.drop += cell.vel;
-        if (Math.abs(cell.drop) < 0.2 && Math.abs(cell.vel) < 0.2) { cell.drop = 0; cell.vel = 0; } else busy = true;
+    function build() {
+      // work in CSS px of the hero (rects are scaled by page zoom on wide screens)
+      const hr = hero.getBoundingClientRect(), cr = copy.getBoundingClientRect();
+      const k = hr.width / hero.offsetWidth || 1;
+      const W = hero.offsetWidth, H = hero.offsetHeight, small = W < 700;
+      const s = small ? 0.72 : 1, A = 40 * s, B = 23 * s;
+      geo = { w: 36 * s, h: 20.7 * s, T: 5 * s, cube: 40 * s };
+      const ex = { l: (cr.left - hr.left) / k - 64 * s, r: (cr.right - hr.left) / k + 64 * s, t: (cr.top - hr.top) / k - 70 * s, b: (cr.bottom - hr.top) / k + 40 * s };
+      const X0 = Math.round(W / 2), Y0 = Math.round(H / 2);
+      if (bg) { bg.style.backgroundSize = 80 * s + 'px ' + 46 * s + 'px'; bg.style.backgroundPosition = (X0 - A) + 'px ' + (Y0 - B) + 'px'; }
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.replaceChildren();
+      let seed = 7 * 9301 + 49297;
+      const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+      const list = [], n = Math.ceil((W + H) / A) + 2;
+      for (let r = -n; r <= n; r++) for (let c = -n; c <= n; c++) {
+        const x = X0 + (c - r) * A, y = Y0 + (c + r) * B;
+        if (x < -A || x > W + A || y < 56 * s || y > H + B) continue;
+        if (x > ex.l && x < ex.r && y > ex.t && y < ex.b) continue;
+        const edge = Math.min(1, Math.max(Math.abs(x - X0) / (W / 2), Math.abs(y - Y0) / (H / 2)));
+        if (rnd() < (small ? 0.34 : 0.25) * (0.45 + edge)) list.push({ key: r + ',' + c, x, y, r, c });
       }
-      if (busy || cell._dirty) { draw(cell); cell._dirty = false; }
-    });
-    raf = busy ? requestAnimationFrame(tick) : 0;
-  }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      list.sort((a, b) => a.y - b.y || a.x - b.x);
+      if (!placed) {
+        // a few blocks to start with, never on neighbouring tiles
+        placed = new Set(); const picked = [];
+        list.forEach((t, i) => { if (i % 8 === 3 && !picked.some((q) => Math.hypot(q.x - t.x, q.y - t.y) < A * 3.2)) { placed.add(t.key); picked.push(t); } });
+      }
+      const { w, h, T } = geo, maxD = Math.hypot(W / 2, H / 2);
+      tiles = list.map((t) => {
+        const g = mk('g', { class: 't', transform: `translate(${t.x} ${t.y})` });
+        const lift = mk('g', {});
+        lift.append(
+          mk('polygon', { points: P([[-w, 0], [0, h], [0, h + T], [-w, T]]), fill: C.left, stroke: C.line, 'stroke-linejoin': 'round' }),
+          mk('polygon', { points: P([[w, 0], [0, h], [0, h + T], [w, T]]), fill: C.right, stroke: C.line, 'stroke-linejoin': 'round' }),
+          mk('polygon', { class: 'top', points: P([[0, -h], [w, 0], [0, h], [-w, 0]]), fill: C.top, stroke: C.line, 'stroke-linejoin': 'round' }),
+        );
+        g.appendChild(lift);
+        svg.appendChild(g);
+        const d = Math.hypot(t.x - X0, t.y - Y0) / maxD;
+        const tile = { ...t, g, lift, y0: 0, v: 0, target: 0, hot: false, cube: null, phase: (t.r + t.c) * 0.55 + t.x * 0.004, appear: 120 + d * 650 };
+        if (placed.has(t.key)) tile.cube = { el: cubeEl(lift), y: reduce ? 0 : -70, v: 0, delay: tile.appear + 250, leaving: false };
+        g._tile = tile;
+        return tile;
+      });
+      t0 = performance.now();
+      kick();
+    }
 
-  function pick(e) {
-    const rect = stage.getBoundingClientRect();
-    const sx = 560 / rect.width;
-    const x = (e.clientX - rect.left) * sx, y = (e.clientY - rect.top) * sx;
-    // inverse isometric projection onto the tile plane, then find the cell
-    const dx = x - ORX, dy = y - ORY;
-    const c = Math.round((dx / W + dy / H) / 2 - 0 );
-    const r = Math.round((dy / H - dx / W) / 2);
-    if (r < 0 || c < 0 || r >= N || c >= N) return null;
-    return cells.find((k) => k.r === r && k.c === c) || null;
-  }
-  function setHover(cell) {
-    if (hover === cell) return;
-    if (hover) { hover.target = 0; hover._dirty = true; }
-    hover = cell;
-    if (hover) { hover.target = 7; hover._dirty = true; }
-    stage.style.cursor = cell ? 'pointer' : 'default';
-    kick();
-  }
-  stage.addEventListener('pointermove', (e) => setHover(pick(e)));
-  stage.addEventListener('pointerleave', () => setHover(null));
-  stage.addEventListener('click', (e) => {
-    const cell = pick(e);
-    if (!cell) return;
-    if (placed.has(cell.key)) { placed.delete(cell.key); cell.drop = 0; }
-    else { placed.add(cell.key); cell.drop = reduce ? 0 : 60; cell.vel = 0; }
-    cell._dirty = true;
-    setCount();
-    kick();
-  });
-  document.getElementById('blockClear')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    placed.clear();
-    cells.forEach((c) => { c.drop = 0; c.vel = 0; c._dirty = true; draw(c); });
-    setCount();
-  });
+    const setHot = (tile, on) => {
+      if (!tile || tile.hot === on) return;
+      tile.hot = on; tile.target = on ? -9 : 0;
+      tile.g.classList.toggle('is-hot', on);
+      kick();
+    };
+    let hotTile = null;
+    svg.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const g = e.target.closest && e.target.closest('.t');
+      const tile = g ? g._tile : null;
+      if (tile !== hotTile) { setHot(hotTile, false); setHot(tile, true); hotTile = tile; }
+    });
+    svg.addEventListener('pointerleave', () => { setHot(hotTile, false); hotTile = null; });
+    svg.addEventListener('click', (e) => {
+      const g = e.target.closest && e.target.closest('.t');
+      if (!g) return;
+      const tile = g._tile;
+      if (tile.cube && !tile.cube.leaving) {
+        tile.cube.leaving = true; tile.cube.v = -2.2; placed.delete(tile.key);
+        tile.v += 1.5; // the tile springs up as the block lifts off
+      } else if (!tile.cube) {
+        tile.cube = { el: cubeEl(tile.lift), y: reduce ? 0 : -150, v: 0, delay: 0, leaving: false };
+        placed.add(tile.key);
+      }
+      if (e.pointerType === 'touch' || e.detail === 0) { setHot(tile, true); setTimeout(() => setHot(tile, false), 380); }
+      kick();
+    });
+
+    function frame(now) {
+      raf = 0;
+      if (!visible) return;
+      const dt = Math.min(48, now - last) / 16.67; last = now;
+      const t = now - t0;
+      let busy = !reduce; // the idle bob keeps the loop alive
+      for (const tile of tiles) {
+        // spring towards the hover target
+        const f = (tile.target - tile.y0) * 0.16 - tile.v * 0.32;
+        tile.v += f * dt; tile.y0 += tile.v * dt;
+        if (Math.abs(tile.target - tile.y0) < 0.05 && Math.abs(tile.v) < 0.05) { tile.y0 = tile.target; tile.v = 0; } else busy = true;
+        const bob = reduce ? 0 : Math.sin(t / 900 + tile.phase) * 1.6;
+        // entrance: rise and fade in, staggered outward from the centre
+        const a = reduce ? 1 : Math.min(1, Math.max(0, (t - tile.appear) / 600));
+        const ease = 1 - Math.pow(1 - a, 3);
+        if (a < 1) busy = true;
+        tile.lift.setAttribute('transform', `translate(0 ${(tile.y0 + bob + (1 - ease) * 18).toFixed(2)})`);
+        tile.g.style.opacity = a < 1 ? ease.toFixed(3) : '';
+        const cb = tile.cube;
+        if (cb) {
+          const sh = cb.el.firstChild, body = cb.el.lastChild;
+          if (cb.leaving) {
+            cb.v -= 0.25 * dt; cb.y += cb.v * dt;
+            const o = Math.max(0, 1 + cb.y / 50);
+            body.setAttribute('transform', `translate(0 ${cb.y.toFixed(2)})`); body.style.opacity = o.toFixed(3); sh.setAttribute('opacity', (0.12 * o).toFixed(3));
+            if (o <= 0) { cb.el.remove(); tile.cube = null; } else busy = true;
+          } else if (t >= cb.delay || cb.delay === 0) {
+            if (cb.y < 0 || Math.abs(cb.v) > 0.01) {
+              cb.v += 0.9 * dt; cb.y += cb.v * dt;
+              if (cb.y >= 0) {
+                cb.y = 0;
+                if (cb.v > 2) { tile.v += cb.v * 0.22; cb.v = -cb.v * 0.28; } else cb.v = 0; // bounce and nudge the tile down
+              }
+              busy = true;
+            }
+            const fall = Math.min(1, Math.max(0, 1 + cb.y / 150));
+            body.setAttribute('transform', `translate(0 ${cb.y.toFixed(2)})`); body.style.opacity = '';
+            sh.setAttribute('opacity', (0.12 * fall).toFixed(3));
+            sh.setAttribute('transform', `scale(${(0.55 + 0.45 * fall).toFixed(3)})`);
+          } else {
+            body.style.opacity = '0'; busy = true;
+          }
+        }
+      }
+      if (busy) kick();
+    }
+    function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; if (visible) { last = performance.now(); kick(); } }).observe(hero);
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) { last = performance.now(); kick(); } });
+
+    let rt = 0, lastW = 0;
+    const rebuild = () => { if (hero.offsetWidth === lastW) return; lastW = hero.offsetWidth; build(); };
+    addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(rebuild, 120); });
+    const copyH = () => copy.offsetHeight;
+    let builtH = 0;
+    if (document.fonts) document.fonts.ready.then(() => { if (Math.abs(copyH() - builtH) > 2) { lastW = 0; rebuild(); builtH = copyH(); } });
+    rebuild(); builtH = copyH();
+  })();
 
   /* ---------- how it works stack ---------- */
   const STEPS = [
