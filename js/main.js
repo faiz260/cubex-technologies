@@ -27,7 +27,10 @@
     ['#ppanel', () => [1216, 640], 'center'],
     ['.svc__art', () => [405, 260], 'center'],
     ['.footer__strip', () => [1216, 138], 'left'],
-    ['.fit__grid', () => (innerWidth > 1240 ? [1112, 792] : null), 'center', () => innerHeight / zoom() - navCss() - 32],
+    ['.fit__grid', () => (innerWidth > 1240 ? [1112, 524] : null), 'center', () => {
+      const head = document.querySelector('.fit__head');
+      return innerHeight / zoom() - navCss() - 40 - (head ? head.offsetHeight + 56 : 0);
+    }],
   ];
   const fits = [];
   FIT.forEach(([sel, size, align, maxH]) => document.querySelectorAll(sel).forEach((el) => {
@@ -315,7 +318,11 @@
 
   /* ---------- who we build for: pinned, cards rise in one per scroll step ---------- */
   const fit = document.querySelector('.fit');
-  const fitBox = fit.querySelector('.fitbox--fit__grid');
+  // the heading and the grid pin together
+  const fitBox = document.createElement('div');
+  fitBox.className = 'fit__pin';
+  const fitHead = fit.querySelector('.fit__head'), fitGrid = fit.querySelector('.fitbox--fit__grid');
+  fitHead.parentNode.insertBefore(fitBox, fitHead); fitBox.append(fitHead, fitGrid);
   const fcards = [...fit.querySelectorAll('.fcard')];
   let fitPinned = false, fitStart = 0, fitSpan = 0, fitShown = -1;
   function layoutFitPin() {

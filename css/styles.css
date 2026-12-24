@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .h-md,.h-sm{font-size:22px;font-weight:500}
 #stepTitle{font-size:28px}
 .h-tab{font-size:24px;font-weight:500}
-.h-fit{font-size:20px;font-weight:500;line-height:1.2}
+.h-fit{font-size:22px;font-weight:500;line-height:1.2}
 .h-xl span,.h-lg span{display:block}
 .h-xl,.h-lg{color:var(--ink)}
 .dim{color:#8a8a93}
@@ -245,10 +245,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .fit__rails{padding-top:96px;padding-bottom:96px}
 .fit__head{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-bottom:56px}
 .fit__head .h-lg span{display:inline}
-.fit__grid{display:grid;grid-template-columns:400px 280px 400px;grid-template-rows:264px 232px 264px;gap:16px;width:1112px;margin:0 auto}
+.fit__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:252px 252px;gap:20px;width:1112px;margin:0 auto}
+.fit__grid>.fph{display:none}
+@media (min-width:1241px){
+  /* keep copy clear of the hub: left cards read from the left, right cards mirror them */
+  .fit__grid .fcard{padding-right:180px}
+  .fit__grid .fcard:nth-of-type(even){padding-right:28px;padding-left:180px;text-align:right}
+  .fit__grid .fcard:nth-of-type(even) .ibox{margin-left:auto}
+}
 /* pinned on desktop: the grid sticks and the four cards rise into place one per scroll step */
 .fit.is-pinned .fit__rails::after{content:"";display:block;height:var(--fit-span,0px)}
-.fit.is-pinned .fitbox--fit__grid{position:sticky;top:var(--fit-top,0px)}
+.fit.is-pinned .fit__pin{position:sticky;top:var(--fit-top,0px)}
 .js .fit.is-pinned .fcard{opacity:0;transform:translateY(140px);transition:opacity .5s,transform .75s var(--ease),box-shadow .45s;transition-delay:0s!important}
 .js .fit.is-pinned .fcard.is-up{opacity:1;transform:none}
 .js .fit.is-pinned .fcard.is-up:hover{transform:translateY(-6px)}
@@ -264,7 +271,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .fit__grid>.fph--h:last-of-type,.fit__grid>.fcard+.fph--v:last-child{}
 .fit__grid .fph--v:nth-child(8){background:linear-gradient(0deg,rgba(245,245,243,.95),rgba(245,245,243,0))}
 .fit__grid .fph--h:nth-child(6){background:linear-gradient(270deg,rgba(245,245,243,.95),rgba(245,245,243,0))}
-.fhub{position:relative;overflow:visible}
+/* the hub sits over the meeting corners of the four cards, on a white disc that notches them */
+.fhub{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:#fff;z-index:2;overflow:visible;pointer-events:none}
 .fhub__in{position:absolute;left:50%;top:50%;width:280px;height:190px;margin:-95px 0 0 -140px;transform:scale(1.55)}
 .fhub__rings{position:absolute;left:52px;top:7px;width:176px;height:176px}
 .fhub__rings .fhub__arc{transform-origin:88px 88px;animation:spin 6s linear infinite}
