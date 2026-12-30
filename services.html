@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubex Services</title>
+<meta name="claude:search" content="Design preview of a Services page for a software and AI systems company. Pick a business problem to see the service that fixes it and its starting price, then try small interactive demos for each service. White, black and blue with isometric blocks.">
+<meta name="description" content="Seven services from Cubex Technologies in Dubai, grouped by the problem they fix, with starting prices.">
+<meta name="theme-color" content="#0052df">
+<link rel="icon" href="assets/cubex-icon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+<script>(function(){function z(){var Z=Math.max(1,Math.min(innerWidth/1440,innerHeight/800,1.5));document.documentElement.style.zoom=Z>1.01?Z:''}z();window.cubexZoom=z})();</script>
+<link rel="stylesheet" href="css/styles.css?v=16">
+<link rel="stylesheet" href="css/services.css?v=1">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <div class="rails nav__rails">
+    <a class="logo" href="https://cubextechnologies.netlify.app/" aria-label="Cubex Technologies">
+      <img class="logo__mark" src="assets/logo-mark.svg?v=3" alt="" width="38" height="42">
+      <span class="logo__text"><b>Cubex</b><i>Technologies</i></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#top" aria-current="page">Services</a>
+      <a href="https://cubextechnologies.netlify.app/#products">Products</a>
+      <a href="https://cubextechnologies.netlify.app/#guides">Guides</a>
+      <a href="https://cubextechnologies.netlify.app/#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--primary" href="#contact">Get free AI plan</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: pick a problem, see the fix -->
+<section class="sv-hero" id="finder">
+  <div class="sv-hero__bg" aria-hidden="true"></div>
+  <div class="rails sv-hero__rails">
+    <div class="sv-hero__copy">
+      <div class="label" data-hero-in="0"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>SERVICES WE OFFER</span></div>
+      <h1 class="h-xl" data-hero-in="1"><span>What’s slowing you down?</span> <span class="dim">We’ll build the fix.</span></h1>
+      <p class="hero__sub" data-hero-in="2">Pick the problem that sounds like yours.</p>
+    </div>
+    <div class="picker" id="picker" role="tablist" aria-label="Pick a problem" data-hero-in="3"></div>
+    <div class="answer" id="answer" role="tabpanel" aria-live="polite" data-hero-in="3">
+      <div class="answer__what"><span class="answer__k">What fixes it</span><b class="h-sm" id="ansName"></b></div>
+      <p id="ansText"></p>
+      <div class="answer__price"><span class="answer__k">Starts from</span><b id="ansPrice"></b></div>
+      <a class="btn btn--primary" id="ansLink" href="#automation">See how it works</a>
+    </div>
+  </div>
+</section>
+
+<!-- GROUP 1: repeat work -->
+<section class="sec" id="repeat-work">
+  <div class="rails sv-group">
+    <header class="sec-head" data-reveal>
+      <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>LESS REPEAT WORK</span></div>
+      <h2 class="h-lg"><span>Hand over the typing.</span> <span class="dim">Keep the decisions.</span></h2>
+    </header>
+    <div class="cards cards--75">
+
+      <article class="card" id="automation" data-reveal>
+        <div class="card__art art-auto" data-go>
+          <div class="doc">
+            <p class="doc__t">Supplier bill</p>
+            <p class="doc__l"><span>From</span><mark>Al Noor Supplies</mark></p>
+            <p class="doc__l"><span>Bill no.</span><mark>INV-2215</mark></p>
+            <p class="doc__l"><span>Due</span><mark>14 Jan</mark></p>
+            <p class="doc__l"><span>Total</span><mark>AED 4,850</mark></p>
+            <i class="scan" aria-hidden="true"></i>
+          </div>
+          <div class="wire" aria-hidden="true"><img src="assets/cube.svg?v=3" alt=""></div>
+          <div class="rec">
+            <p class="rec__t">Your accounts <button class="replay" type="button" data-replay>Play again</button></p>
+            <p class="rec__l"><span>Supplier</span><b>Al Noor Supplies</b></p>
+            <p class="rec__l"><span>Bill no.</span><b>INV-2215</b></p>
+            <p class="rec__l"><span>Due</span><b>14 Jan</b></p>
+            <p class="rec__l rec__l--flag"><span>Total</span><b>AED 4,850</b></p>
+            <p class="rec__f"><i>!</i>Order says 4,580. Asking Sara.</p>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3 class="h-sm">AI automation</h3>
+          <p>Reads the bill, form or email, fills in your system, and asks a person when something doesn’t match.</p>
+          <div class="card__foot"><b class="price">One office task from AED 7,500 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/ai-automation">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+        </div>
+      </article>
+
+      <article class="card" id="agents" data-reveal>
+        <div class="card__art art-agent" data-go>
+          <div class="agent" id="agent">
+            <p class="agent__t"><img src="assets/cube.svg?v=3" alt="" width="20" height="22">Refund for Noor Trading</p>
+            <p class="agent__s"><i class="ok">✓</i>Found the order and the payment</p>
+            <p class="agent__s"><i class="ok">✓</i>Checked it against your refund rules</p>
+            <p class="agent__s agent__s--ask"><i class="ask">!</i><span id="agentAsk">Over AED 300, so it needs your OK</span></p>
+            <p class="agent__s agent__s--done"><i class="ok">✓</i>Refund sent, customer told</p>
+            <div class="agent__b"><button type="button" class="btn btn--primary btn--sm" id="agentOk">Approve AED 320</button></div>
+          </div>
+        </div>
+        <div class="card__body">
+          <h3 class="h-sm">AI agents</h3>
+          <p>For jobs that need some judgement. You set what it can touch and what waits for you.</p>
+          <div class="card__foot"><b class="price">From AED 18,000 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/ai-agent-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+        </div>
+      </article>
+
+      <article class="card card--wide" id="whatsapp" data-reveal>
+        <div class="card__body">
+          <h3 class="h-sm">WhatsApp systems</h3>
+          <p>One number, handled properly. Start with the part you need.</p>
+          <div class="opts" role="tablist" aria-label="WhatsApp options" id="waTabs">
+            <button role="tab" aria-selected="true" data-wa="0"><b>Chatbot</b><span>Replies, collects details, hands over to a person.</span></button>
+            <button role="tab" aria-selected="false" data-wa="1"><b>Shared inbox</b><span>Several staff answer from the same number.</span></button>
+            <button role="tab" aria-selected="false" data-wa="2"><b>Data entry bot</b><span>Turns incoming messages into records.</span></button>
+          </div>
+          <div class="card__foot"><b class="price">Bots from AED 7,500 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/whatsapp-automation">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+        </div>
+        <div class="card__art art-wa" id="waArt" data-wa="0">
+          <div class="chat">
+            <p class="chat__t">Your business number</p>
+            <p class="m">Hi, do you have 20 office chairs?</p>
+            <p class="m m--out">Yes. Where should we deliver them?</p>
+            <p class="m">Business Bay, by Thursday</p>
+            <p class="m m--out">Got it. Passing you to Omar now.</p>
+          </div>
+          <div class="wa-side">
+            <div class="wa-p">
+              <p class="wa-p__t">Details collected</p>
+              <p class="kv"><span>Item</span><b>Office chairs</b></p><p class="kv"><span>Quantity</span><b>20</b></p><p class="kv"><span>Deliver to</span><b>Business Bay</b></p><p class="kv"><span>Needed by</span><b>Thursday</b></p>
+              <p class="wa-p__n"><i class="av">O</i>Handed to Omar</p>
+            </div>
+            <div class="wa-p">
+              <p class="wa-p__t">Team inbox</p>
+              <p class="kv"><b>20 office chairs</b><span class="who2"><i class="av">O</i>Omar</span></p><p class="kv"><b>Where is my order?</b><span class="who2"><i class="av av--2">S</i>Sara</span></p><p class="kv"><b>Invoice copy please</b><span class="who2"><i class="av av--3">A</i>Aisha</span></p><p class="kv"><b>Price for desks?</b><span class="who2 who2--n">Unassigned</span></p>
+              <p class="wa-p__n">No two people answer the same chat</p>
+            </div>
+            <div class="wa-p">
+              <p class="wa-p__t">New order row</p>
+              <p class="kv"><span>Order</span><b>1042</b></p><p class="kv"><span>Item</span><b>Office chairs × 20</b></p><p class="kv"><span>Address</span><b>Business Bay</b></p><p class="kv"><span>Source</span><b>WhatsApp</b></p>
+              <p class="wa-p__n"><i class="ok">✓</i>Saved without retyping</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Names and figures on these screens are sample data.</p>
+  </div>
+</section>
+
+<!-- GROUP 2: one place -->
+<section class="sec" id="one-place">
+  <div class="rails sv-group">
+    <header class="sec-head" data-reveal>
+      <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>EVERYTHING IN ONE PLACE</span></div>
+      <h2 class="h-lg"><span>Stop running the business</span> <span class="dim">from ten spreadsheets.</span></h2>
+    </header>
+    <div class="cards cards--57">
+      <article class="card card--wide card--flip" id="erp" data-reveal>
+        <div class="card__art art-erp" id="erpArt">
+          <div class="erp__sale"><p><b>Office chair</b><span>AED 450 each</span></p><button type="button" class="btn btn--primary btn--sm" id="erpSell">Sell 10 chairs</button></div>
+          <svg class="erp__lines" viewBox="0 0 600 56" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0V28M75 56V28H525V56M225 56V28M375 56V28" /></svg>
+          <div class="erp__grid">
+            <div class="dept"><span>Sales</span><b id="eSales">41</b><em>orders</em></div>
+            <div class="dept"><span>Stock</span><b id="eStock">120</b><em>chairs left</em></div>
+            <div class="dept"><span>Accounts</span><b id="eAcc">86,400</b><em>AED invoiced</em></div>
+            <div class="dept"><span>Staff</span><b id="eStaff">3</b><em>deliveries to do</em></div>
+          </div>
+          <p class="erp__msg" id="erpMsg">Make a sale and watch every department update.</p>
+        </div>
+        <div class="card__body">
+          <h3 class="h-sm">ERP systems</h3>
+          <p>Sales, stock, staff and accounts share one set of records. Enter something once and every department sees it.</p>
+          <div class="share"><p class="kv"><b>Sales</b><span>Quotes and orders</span></p><p class="kv"><b>Stock</b><span>What’s left, what’s due</span></p><p class="kv"><b>Accounts</b><span>Invoices and payments</span></p><p class="kv"><b>Staff</b><span>Jobs, leave and payroll</span></p></div>
+          <div class="card__foot"><b class="price">From AED 45,000 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/erp-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+        </div>
+      </article>
+
+      <article class="card" id="custom" data-reveal>
+        <div class="card__art art-custom" id="customArt" data-v="1">
+          <div class="seg" role="group" aria-label="Compare"><button type="button" data-cv="0" aria-pressed="false">Today</button><button type="button" data-cv="1" aria-pressed="true">Your own tool</button></div>
+          <div class="cv cv--sheet"><p class="cv__t">approvals_FINAL_v7.xlsx</p><table><tr><td>Laptop</td><td>ok??</td><td>ask Sara</td></tr><tr><td>Van hire</td><td>#REF!</td><td></td></tr><tr><td>Laptop</td><td>yes</td><td>duplicate?</td></tr><tr><td>Printer</td><td></td><td>who asked</td></tr></table></div>
+          <div class="cv cv--tool"><p class="cv__t">Purchase requests</p><p class="kv"><b>Laptop, Sara</b><span class="tag tag--ok">Approved</span></p><p class="kv"><b>Van hire, Omar</b><span class="tag tag--b">Needs you</span></p><p class="kv"><b>Printer, Aisha</b><span class="tag">With finance</span></p></div>
+        </div>
+        <div class="card__body">
+          <h3 class="h-sm">Custom software</h3>
+          <p>Approvals, order tracking, staff records and reports, built around how you already work.</p>
+          <div class="card__foot"><b class="price">From AED 15,000 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/custom-software-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+        </div>
+      </article>
+
+      <article class="card" id="crm" data-reveal>
+        <div class="card__art art-crm">
+          <div class="crm" id="crm-board">
+            <div class="col"><p>New lead</p></div><div class="col"><p>Quoted</p></div><div class="col"><p>Won</p></div>
+          </div>
+          <p class="crm__hint" id="crmHint">Click a lead to move it along.</p>
+        </div>
+        <div class="card__body">
+          <h3 class="h-sm">CRM systems</h3>
+          <p>Leads, customers and follow-ups that match your real sales steps, including the ones that happen on WhatsApp.</p>
+          <div class="card__foot"><b class="price">From AED 15,000 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/crm-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GROUP 3: apps -->
+<section class="sec products" id="apps">
+  <div class="rails products__rails">
+    <div class="products__top">
+      <header class="sec-head" data-reveal>
+        <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>WEB, MOBILE AND SAAS APPS</span></div>
+        <h2 class="h-lg"><span>Give people an app</span> <span class="dim">they’ll actually use.</span></h2>
+      </header>
+      <div class="apps__price" data-reveal><b class="price">Web app or first version from AED 25,000 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/web-mobile-app-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+    </div>
+    <div class="pstage" data-reveal>
+      <div class="apanel">
+        <i class="glow glow--deep"></i><i class="glow glow--blue"></i><i class="glow glow--light"></i><i class="glow glow--top"></i><i class="noise"></i>
+
+        <div class="scene is-on">
+          <div class="desk"><div class="desk__in"><p class="desk__h">Welcome back, Noor Trading</p>
+            <div class="stats"><p><span>Open orders</span><b>4</b></p><p><span>To pay</span><b>AED 6,200</b></p><p><span>Delivered</span><b>38</b></p></div>
+            <p class="kv"><b>Order 1042, office chairs</b><span class="tag tag--b">On the way</span></p><p class="kv"><b>Order 1039, desks</b><span class="tag tag--ok">Delivered</span></p><p class="kv"><b>Order 1035, shelving</b><span class="tag tag--ok">Delivered</span></p><p class="kv"><b>Order 1031, lamps</b><span class="tag tag--ok">Delivered</span></p></div></div>
+          <div class="mob"><p class="mob__h">Order 1042</p><p class="trk is-d">Packed</p><p class="trk is-d">Left the warehouse</p><p class="trk is-n">Arriving today, 3 to 5 PM</p><p class="trk">Delivered</p><span class="mob__btn">Message us</span></div>
+        </div>
+
+        <div class="scene">
+          <div class="desk"><div class="desk__in"><p class="desk__h">This week</p>
+            <div class="cal" aria-label="Sample booking calendar"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i class="b">Ahmed</i><i></i><i class="b">Mariam</i><i></i><i class="b">Lina</i><i></i><i class="b">Yusuf</i><i class="b">Dana</i><i class="n">New</i><i></i><i class="b">Huda</i><i></i><i></i><i class="b">Sami</i><i class="b">Reem</i><i></i><i class="b">Zaid</i><i></i><i class="b">Noura</i><i></i></div></div></div>
+          <div class="mob"><p class="mob__h">Pick a time</p><div class="slots"><span>10:00</span><span>10:30</span><span class="on">11:00</span><span>11:30</span><span>14:00</span><span>14:30</span></div><p class="mob__p">Thursday at 11:00 is free. We’ll remind you the day before.</p><span class="mob__btn">Confirm booking</span></div>
+        </div>
+
+        <div class="scene">
+          <div class="desk"><div class="desk__in"><p class="desk__h">Jobs today</p>
+            <div class="stats"><p><span>Done</span><b>9</b></p><p><span>In progress</span><b>3</b></p><p><span>Waiting</span><b>2</b></p></div>
+            <p class="kv"><b>AC repair, Marina</b><span class="tag tag--b">Omar is there</span></p><p class="kv"><b>Fit-out check, JLT</b><span class="tag tag--b">Bilal is there</span></p><p class="kv"><b>AC service, Al Barsha</b><span class="tag tag--ok">Done</span></p><p class="kv"><b>Leak report, Deira</b><span class="tag">Waiting</span></p></div></div>
+          <div class="mob"><p class="mob__h">AC repair, Marina</p><p class="chk is-d">Arrived on site</p><p class="chk is-d">Photo before</p><p class="chk is-d">Part replaced</p><p class="chk">Photo after</p><p class="chk">Customer signature</p><span class="mob__btn">Finish job</span></div>
+        </div>
+
+        <div class="scene">
+          <div class="desk"><div class="desk__in"><p class="desk__h">Your software, sold monthly</p>
+            <div class="stats"><p><span>Companies</span><b>64</b></p><p><span>On trial</span><b>11</b></p><p><span>This month</span><b>AED 19,200</b></p></div>
+            <p class="kv"><b>Palm Clinics</b><span class="tag tag--ok">Active</span></p><p class="kv"><b>Desert Tours</b><span class="tag tag--b">Trial, 6 days left</span></p><p class="kv"><b>Harbour Cafe</b><span class="tag tag--ok">Active</span></p><p class="kv"><b>Oasis Gym</b><span class="tag tag--ok">Active</span></p></div></div>
+          <div class="mob"><p class="mob__h">Choose a plan</p><p class="plan"><b>Starter</b><span>AED 150 a month</span></p><p class="plan on"><b>Team</b><span>AED 300 a month</span></p><p class="plan"><b>Company</b><span>AED 600 a month</span></p><span class="mob__btn">Start free trial</span></div>
+        </div>
+      </div>
+      <div class="ptabs" role="tablist" aria-label="Kinds of app" id="appTabs">
+        <button class="ptab is-active" role="tab" aria-selected="true"><b class="h-tab">Customer portals</b><i class="ptab__line"></i><p>Customers check orders and bills without calling you.</p></button>
+        <button class="ptab" role="tab" aria-selected="false"><b class="h-tab">Booking systems</b><i class="ptab__line"></i><p>People pick a free slot and your calendar fills up.</p></button>
+        <button class="ptab" role="tab" aria-selected="false"><b class="h-tab">Staff apps</b><i class="ptab__line"></i><p>Field teams get jobs and report back by phone.</p></button>
+        <button class="ptab" role="tab" aria-selected="false"><b class="h-tab">Software you sell</b><i class="ptab__line"></i><p>A subscription product, starting with one version.</p></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUY OR BUILD -->
+<section class="sec" id="buy-or-build">
+  <div class="rails sv-group">
+    <header class="sec-head" data-reveal>
+      <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>READY-MADE OR CUSTOM</span></div>
+      <h2 class="h-lg"><span>Don’t pay us to build</span> <span class="dim">what you can just buy.</span></h2>
+    </header>
+    <div class="bob" data-reveal>
+      <div class="bob__art">
+        <svg id="bobArt" viewBox="-190 -72 380 300" role="img" aria-label="Nine blocks. More of them turn blue as the work becomes more particular to you."></svg>
+      </div>
+      <div class="bob__side">
+        <label class="bob__q" for="bobRange">How unusual is the way you work?</label>
+        <input type="range" id="bobRange" min="0" max="3" step="1" value="1">
+        <div class="bob__ends" aria-hidden="true"><span>Same as everyone</span><span>Only we do it</span></div>
+        <div class="bob__v" id="bobV" aria-live="polite"><h3 class="h-sm"></h3><p></p><b class="price"></b></div>
+      </div>
+    </div>
+    <div class="nope" data-reveal>
+      <h3 class="h-sm">What we don’t do</h3>
+      <ul><li>IT support</li><li>Networking</li><li>Cybersecurity</li><li>Accounting</li><li>IT training</li><li>Branding</li><li>E-invoicing accreditation</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="sec process prices" id="starting-prices">
+  <i class="process__glow"></i>
+  <div class="rails prices__rails">
+    <div class="prices__top">
+      <header class="sec-head" data-reveal>
+        <div class="label"><img src="assets/cubex-icon-light.svg?v=3" alt="" width="16" height="16"><span>STARTING PRICES</span></div>
+        <h2 class="h-lg"><span class="lt">Know the price</span> <span class="dim">before you call.</span></h2>
+      </header>
+      <p class="prices__lead" data-reveal>Prices are in AED, before VAT. Yours depends on the scope, and you see the final figure before any work begins.</p>
+    </div>
+    <ul class="bars" id="bars" data-go></ul>
+    <div class="extras" data-reveal>
+      <p><b>Billed separately</b></p>
+      <p>Support after launch, agreed monthly in the scope</p>
+      <p>Hosting, AI usage and Meta’s message fees</p>
+      <p>Moving old data and staff training, if you ask for them</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec faq" id="faq">
+  <div class="rails faq__rails">
+    <header class="sec-head" data-reveal>
+      <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>COMMON QUESTIONS</span></div>
+      <h2 class="h-lg"><span>Before you ask,</span> <span class="dim">here’s the answer.</span></h2>
+    </header>
+    <div class="faq__list" data-reveal>
+      <div class="qa is-open"><button class="qa__q" aria-expanded="true"><span>Can I start with one small piece?</span><i class="qa__sign"></i></button><div class="qa__a"><p>Yes. Start with the job that costs you the most time, see how it goes, then decide on the next step.</p></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false"><span>Which service costs the least?</span><i class="qa__sign"></i></button><div class="qa__a"><p>WhatsApp bots and AI automation, both from AED 7,500 + VAT. A complicated automation can still cost more than a simple internal tool.</p></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false"><span>What is included in a project?</span><i class="qa__sign"></i></button><div class="qa__a"><p>A scope and plan, the build, and the launch. Support afterwards is a separate monthly cost. Data migration, training and connections to other software need to be in the scope.</p></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false"><span>What should I prepare before we talk?</span><i class="qa__sign"></i></button><div class="qa__a"><p>One real example of the task, such as a spreadsheet, message or form with private details removed. Tell us how often it happens and how many people do it.</p></div></div>
+      <div class="qa"><button class="qa__q" aria-expanded="false"><span>How do I compare software companies in Dubai?</span><i class="qa__sign"></i></button><div class="qa__a"><p>Send two or three the same brief. Ask what is left out, who owns the source code, who does the work and what it costs per year after launch. Then ask to see a live project.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta" id="contact" data-section="cta">
+  <i class="cta__glow cta__glow--deep"></i><i class="cta__glow cta__glow--blue"></i><i class="cta__noise"></i>
+  <div class="rails cta__rails">
+    <div class="cta__copy" data-reveal>
+      <div class="label label--dark"><img src="assets/cubex-icon-light.svg?v=3" alt="" width="16" height="16"><span>GET STARTED</span></div>
+      <h2 class="h-lg"><span class="lt">Not sure which one?</span> <span class="lt2">Tell us the problem.</span></h2>
+      <p class="cta__lead">Answer eight quick questions and get a plan on the spot. Then we go through it with you in a free 15-minute talk.</p>
+      <p class="cta__small">In a hurry? Book without the questions.</p>
+    </div>
+    <div class="cta__btns" data-reveal>
+      <a class="btn btn--white" href="#contact">Book a free 15-minute review</a>
+      <a class="btn btn--glass" href="https://wa.me/971559231575" rel="noopener">Message us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer" id="about">
+  <div class="rails footer__rails">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a class="logo" href="https://cubextechnologies.netlify.app/" aria-label="Cubex Technologies"><img class="logo__mark" src="assets/logo-mark.svg?v=3" alt="" width="38" height="42"><span class="logo__text"><b>Cubex</b><i>Technologies</i></span></a>
+        <p class="footer__tag">We build the software and AI systems that run your business.</p>
+        <address>
+          <p>Building A1, Dubai Digital Park, Dubai Silicon Oasis, Dubai, United Arab Emirates</p>
+          <p>WhatsApp and phone: <a href="tel:+971559231575">+971 55 923 1575</a></p>
+          <p><a href="mailto:info@cubextechnologies.ae">info@cubextechnologies.ae</a></p>
+          <p><a href="https://www.linkedin.com/" rel="noopener">LinkedIn</a></p>
+        </address>
+      </div>
+      <nav class="footer__col" aria-label="Services"><h4>SERVICES</h4><a href="#custom">Custom software</a><a href="#erp">ERP development</a><a href="#crm">CRM development</a><a href="#automation">AI automation</a><a href="#agents">AI agents</a><a href="#whatsapp">WhatsApp automation</a><a href="#apps">Web, mobile and SaaS apps</a><a href="#starting-prices">Starting prices</a><a href="#contact">Free automation plan</a></nav>
+      <nav class="footer__col" aria-label="Products"><h4>PRODUCTS</h4><a href="https://cubextechnologies.netlify.app/#products">tourOS for travel agencies</a><a href="https://cubextechnologies.netlify.app/#products">Qasid WhatsApp inbox</a><a href="https://cubextechnologies.netlify.app/#products">All products</a><a href="https://cubextechnologies.netlify.app/#about">About Cubex Technologies</a><a href="#contact">Contact</a></nav>
+      <nav class="footer__col" id="guides" aria-label="Guides"><h4>GUIDES</h4><a href="https://cubextechnologies.netlify.app/#guides">Software development cost in Dubai</a><a href="https://cubextechnologies.netlify.app/#guides">Several staff on one WhatsApp number</a><a href="https://cubextechnologies.netlify.app/#guides">AI agents explained</a><a href="https://cubextechnologies.netlify.app/#guides">Custom software vs off the shelf</a></nav>
+    </div>
+    <div class="footer__strip" aria-hidden="true">
+      <img src="assets/footer-1.svg?v=3" alt="" style="width:90.332px;height:87px"><img src="assets/footer-2.svg?v=3" alt="" style="width:60.888px;height:104px"><img src="assets/footer-3.svg?v=3" alt="" style="width:90.332px;height:121px"><img src="assets/footer-4.svg?v=3" alt="" style="width:119.776px;height:104px"><img src="assets/footer-5.svg?v=3" alt="" style="width:90.332px;height:104px"><img src="assets/footer-6.svg?v=3" alt="" style="width:90.332px;height:87px"><img src="assets/footer-7.svg?v=3" alt="" style="width:60.888px;height:138px">
+    </div>
+    <div class="footer__legal"><p>© 2026 Cubex Technologies. Qasid is not affiliated with or endorsed by Meta. WhatsApp is a trademark of Meta.</p><a href="https://cubextechnologies.netlify.app/#about">Privacy notice</a></div>
+  </div>
+</footer>
+
+<script src="js/services.js?v=1" defer></script>
+</body>
+</html>
