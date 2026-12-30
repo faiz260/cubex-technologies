@@ -13,7 +13,7 @@
 <script>(function(){function z(){var Z=Math.max(1,Math.min(innerWidth/1440,innerHeight/800,1.5));document.documentElement.style.zoom=Z>1.01?Z:''}z();window.cubexZoom=z})();</script>
 <link rel="stylesheet" href="css/styles.css?v=16">
 <link rel="stylesheet" href="css/services.css?v=4">
-<link rel="stylesheet" href="css/detail.css?v=1">
+<link rel="stylesheet" href="css/detail.css?v=2">
 </head>
 <body>
 
@@ -37,10 +37,10 @@
 
 <main id="top">
 
-<!-- HERO: pinned, a spreadsheet turns into one solid tool on scroll -->
+<!-- HERO: loose spreadsheet cells build one solid block on load -->
 <section class="cs-hero" id="hero">
   <div class="cs-hero__pin">
-    <div class="rails cs-hero__rails" id="heroFit">
+    <div class="rails cs-hero__rails">
       <div class="cs-hero__copy">
         <nav class="crumb" aria-label="Breadcrumb"><a href="services.html">Services</a><i>/</i><span aria-current="page">Custom software</span></nav>
         <h1 class="h-xl"><span>Outgrown the spreadsheet?</span> <span class="dim">We’ll build what’s next.</span></h1>
@@ -56,9 +56,9 @@
   </div>
 </section>
 
-<!-- WHAT WE BUILD -->
-<section class="sec" id="what-we-build">
-  <div class="rails">
+<!-- WHAT WE BUILD: pinned, one tool per scroll step -->
+<section class="sec wbs" id="what-we-build">
+  <div class="wbs__track" id="wbTrack"><div class="wbs__pin"><div class="rails" id="wbFit">
     <header class="sec-head cs-head" data-reveal>
       <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>WHAT WE BUILD</span></div>
       <h2 class="h-lg"><span>One job, done properly.</span> <span class="dim">Then the next one.</span></h2>
@@ -79,6 +79,8 @@
         <div class="ui" role="tabpanel" id="wp4" aria-labelledby="wt4"><p class="ui__h">New order <span>Synced</span></p><ol class="hop"><li><b>Online shop</b><span>Order comes in</span></li><li><b>Stock</b><span>Two chairs reserved</span></li><li><b>Accounts</b><span>Invoice created</span></li></ol></div>
       </div></div>
     </div>
+  </div></div></div>
+  <div class="rails wbs__foot">
     <p class="cs-more" data-reveal>Need something larger? See <a href="services.html#erp">ERP</a>, <a href="services.html#crm">CRM</a> or <a href="services.html#apps">web and mobile apps</a>. <span>Screens show sample data.</span></p>
   </div>
 </section>
@@ -89,7 +91,7 @@
   <div class="rails sg">
     <div class="sg__side" data-reveal>
       <div class="label"><img src="assets/cubex-icon-light.svg?v=3" alt="" width="16" height="16"><span>QUICK CHECK</span></div>
-      <h2 class="h-lg"><span class="lt">How many of these</span> <span class="dim">sound familiar?</span></h2>
+      <h2 class="h-lg"><span class="lt">Do any of these</span> <span class="dim">sound familiar?</span></h2>
       <svg id="tower" viewBox="-104 -176 208 250" aria-hidden="true"></svg>
       <div class="sg__v" aria-live="polite"><b id="sgN">0 of 6</b><p id="sgT">Tap the ones you recognise.</p></div>
     </div>
@@ -112,15 +114,15 @@
       <h2 class="h-lg"><span>Buy it if you can.</span><br><span class="dim">Build it if you can’t.</span></h2>
     </header>
     <div class="vs" data-reveal>
-      <article class="vs__c">
-        <svg data-vs="buy" viewBox="-84 -104 168 160" aria-hidden="true"></svg>
-        <h3>A ready-made package</h3>
-        <ul><li>The work is standard, like basic bookkeeping or email</li><li>You need it this month</li><li>You’re still learning what you need</li><li>You’re happy to pay per user</li><li>The software company decides what changes</li></ul>
+      <article class="vs__c ">
+        <div class="vs__bg" aria-hidden="true"><svg class="vs__grid"></svg></div>
+        <svg class="vs__art" data-vs="buy" viewBox="-190 -150 380 270" aria-hidden="true"></svg>
+        <div class="vs__txt"><h3>Buy a ready-made package</h3><ul><li>The work is standard, like basic bookkeeping or email</li><li>You need it this month</li><li>You’re still learning what you need</li><li>You’re happy to pay per user</li><li>The software company decides what changes</li></ul></div>
       </article>
       <article class="vs__c vs__c--blue">
-        <svg data-vs="build" viewBox="-84 -104 168 160" aria-hidden="true"></svg>
-        <h3>Custom software</h3>
-        <ul><li>Your steps are unusual, and they’re how you earn</li><li>You can plan ahead for a build</li><li>The process has settled, but staff work around the package</li><li>You’d rather pay to build, then for hosting and upkeep</li><li>You decide what changes</li></ul>
+        <div class="vs__bg" aria-hidden="true"><svg class="boxy"></svg></div>
+        <svg class="vs__art" data-vs="build" viewBox="-190 -150 380 270" aria-hidden="true"></svg>
+        <div class="vs__txt"><h3>Build custom software</h3><ul><li>Your steps are unusual, and they’re how you earn</li><li>You can plan ahead for a build</li><li>The process has settled, but staff work around the package</li><li>You’d rather pay to build, then for hosting and upkeep</li><li>You decide what changes</li></ul></div>
       </article>
     </div>
   </div>
@@ -268,6 +270,6 @@
   </div>
 </footer>
 
-<script src="js/detail.js?v=1" defer></script>
+<script src="js/detail.js?v=2" defer></script>
 </body>
 </html>

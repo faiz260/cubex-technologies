@@ -14,8 +14,8 @@
     poly('r', [at(x + w, y + d, z + h), at(x + w, y, z + h), at(x + w, y, z), at(x + w, y + d, z)]) +
     poly('t', [at(x, y, z + h), at(x + w, y, z + h), at(x + w, y + d, z + h), at(x, y + d, z + h)]);
 
-  /* ---------- hero: 36 loose cells stack into one block on scroll ---------- */
-  const hero = $('#hero'), nav = $('.nav'), art = $('#morph'), caps = $$('#cap span');
+  /* ---------- hero: 36 loose cells stack into one block when the page opens ---------- */
+  const nav = $('.nav'), art = $('#morph'), caps = $$('#cap span');
   const N = 6, HOT = new Set([8, 9, 14, 21, 27, 33]);
   let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const cells = [];
@@ -40,24 +40,12 @@
     const k = p < 0.25 ? 0 : p < 0.8 ? 1 : 2;
     caps.forEach((e, i) => e.classList.toggle('is-on', i === k));
   }
-  let pinned = false, span = 1, goal = 0, now = 0, raf = 0;
-  const tick = () => { raf = 0; now = reduce || Math.abs(goal - now) < 0.002 ? goal : now + (goal - now) * 0.16; draw(now); if (now !== goal) raf = requestAnimationFrame(tick); };
-  const onScroll = () => { goal = pinned ? clamp(scrollY / span / 0.88) : 1; if (goal !== now && !raf) raf = requestAnimationFrame(tick); };
-  function layout() {
-    const Z = parseFloat(document.documentElement.style.zoom) || 1, top = nav.offsetHeight, h = innerHeight / Z - top;
-    const f = $('#heroFit'); f.style.zoom = ''; const k = Math.min(1, h / f.offsetHeight);
-    f.style.zoom = k < 1 && k >= 0.7 ? k : '';
-    pinned = k >= 0.7; hero.classList.toggle('is-pinned', pinned);
-    if (pinned) {
-      span = Math.max(700, innerHeight * 1.3); // screen px
-      hero.style.setProperty('--pin-top', top + 'px'); hero.style.setProperty('--pin-h', h + 'px'); hero.style.setProperty('--pin-span', span / Z + 'px');
-    }
-    onScroll();
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  let lw = 0; // phones resize the window when the address bar hides; only a width change re-measures there
-  addEventListener('resize', () => { if (innerWidth === lw && innerWidth < 1000) return; lw = innerWidth; layout(); });
-  draw(0); layout(); if (document.fonts) document.fonts.ready.then(layout);
+  const HOLD = 700, RUN = 3400; let t0 = 0;
+  const play = (now) => { t0 = t0 || now; const p = clamp((now - t0 - HOLD) / RUN); draw(p); if (p < 1) requestAnimationFrame(play); };
+  if (reduce) draw(1); else { draw(0); requestAnimationFrame(play); }
+  const zoomed = () => parseFloat(document.documentElement.style.zoom) || 1;
+  const setZ = () => document.documentElement.style.setProperty('--z', zoomed());
+  setZ(); addEventListener('resize', setZ);
 
   /* ---------- boxy pattern behind the blue visuals, same as services.js ---------- */
   function drawBoxy() {
@@ -77,15 +65,38 @@
   drawBoxy();
   let bw = innerWidth; addEventListener('resize', () => { if (innerWidth !== bw) { bw = innerWidth; drawBoxy(); } });
 
-  /* ---------- what we build ---------- */
-  const tabs = $$('.wb [role=tab]'), panels = $$('.wb [role=tabpanel]');
-  const pick = (i) => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; }); panels.forEach((p, k) => p.classList.toggle('is-on', k === i)); };
+  /* ---------- what we build: pinned, one tool per scroll step ---------- */
+  const tabs = $$('.wb [role=tab]'), panels = $$('.wb [role=tabpanel]'), track = $('#wbTrack'), T = tabs.length;
+  let cur = 0, pinned = false, start = 0, span = 1;
+  const pick = (i) => { if (i === cur) return; cur = i; tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; }); panels.forEach((p, k) => p.classList.toggle('is-on', k === i)); };
+  const onScroll = () => {
+    if (!pinned) return;
+    const f = clamp((scrollY - start) / span) * T, i = Math.min(T - 1, Math.floor(f));
+    pick(i); tabs[i].style.setProperty('--f', Math.round(clamp((f - i) * 1.1) * 100) + '%');
+  };
+  function layout() {
+    const Z = zoomed(), top = nav.offsetHeight, h = innerHeight / Z - top;
+    track.classList.add('is-pinned'); // measure the pinned arrangement
+    const f = $('#wbFit'); f.style.zoom = ''; const k = Math.min(1, h / f.offsetHeight);
+    f.style.zoom = k < 1 && k >= 0.7 ? k : '';
+    pinned = k >= 0.7; track.classList.toggle('is-pinned', pinned); // too short a window: plain tabs
+    if (!pinned) { tabs.forEach((t) => t.style.removeProperty('--f')); return; }
+    span = Math.max(260, innerHeight * 0.45) * T; // screen px
+    track.style.setProperty('--pin-top', top + 'px'); track.style.setProperty('--pin-h', h + 'px'); track.style.setProperty('--pin-span', span / Z + 'px');
+    // offsetTop avoids Safari's unzoomed rects
+    let y = 0; for (let e = track; e; e = e.offsetParent) y += e.offsetTop;
+    start = (y - top) * Z;
+    onScroll();
+  }
+  const go = (i) => { if (pinned) scrollTo({ top: start + span * (i + 0.5) / T, behavior: reduce ? 'auto' : 'smooth' }); else pick(i); };
   tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(i));
-    // only a real mouse move switches, not the page scrolling under a resting cursor
-    t.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.movementX || e.movementY) && !panels[i].classList.contains('is-on')) pick(i); });
-    t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + tabs.length) % tabs.length; pick(j); tabs[j].focus(); });
+    t.addEventListener('click', () => go(i));
+    t.addEventListener('keydown', (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const j = clamp(i + d, 0, T - 1); go(j); tabs[j].focus({ preventScroll: true }); });
   });
+  addEventListener('scroll', onScroll, { passive: true });
+  let lw = 0; // phones resize the window when the address bar hides; only a width change re-measures there
+  addEventListener('resize', () => { if (innerWidth === lw && innerWidth < 1000) return; lw = innerWidth; layout(); });
+  layout(); if (document.fonts) document.fonts.ready.then(layout); addEventListener('load', layout);
 
   /* ---------- signs: one slab fills per tick ---------- */
   const signs = $$('.sg__list button'), tower = $('#tower');
@@ -99,11 +110,23 @@
     $('#sgT').textContent = !n ? 'Tap the ones you recognise.' : n < 3 ? 'It’s coping for now. Three or more suggests a problem.' : 'You’ve probably outgrown it. Bring the file to a free review.';
   }));
 
-  /* ---------- buy or build, process ---------- */
-  const flat = box(-1.5, -1.5, 0, 3, 3, 0.35);
-  $('[data-vs=buy]').innerHTML = flat + box(-0.95, -0.95, 0.35, 1.9, 1.9, 1.5);
-  const own = [[-1.5, -1.5, 1.7], [-0.5, -1.5, 1], [-1.5, -0.5, 0.6], [0.5, -1.5, 1.5], [-0.5, -0.5, 1.35], [-1.5, 0.5, 1.15], [0.5, -0.5, 0.55], [-0.5, 0.5, 0.4], [0.5, 0.5, 0.85]];
-  $('[data-vs=build]').innerHTML = flat + own.sort((a, b) => a[0] + a[1] - b[0] - b[1]).map(([x, y, h]) => box(x, y, 0.35, 1, 1, h)).join('');
+  /* ---------- buy or build: identical blocks beside a skyline of your own ---------- */
+  const shadow = '<polygon class="sh" points="-150,28 0,-56 162,36 12,122"/>';
+  const scene = (list) => shadow + `<g class="base">${box(-2.8, -2.8, -0.35, 5.6, 5.6, 0.35)}</g>` +
+    list.sort((a, b) => a.x + a.y - b.x - b.y).map((c, i) => `<g class="bk${c.hot ? ' hot' : ''}" style="--i:${i};--up:${c.up}">${box(c.x, c.y, 0, c.s, c.s, c.h)}</g>`).join('');
+  const same = [], own = [], HT = [2.9, 1.7, 2.3, 1.1, 0.6, 1.5, 3.3, 1.2, 1.9, 0.5, 2.2, 1, 2.5, 0.7, 1.3, 0.9, 1.6, 0.5, 1.1, 0.4, 0.5, 0.8, 1.4, 0.4, 0.7], BL = [2, 6, 11, 14, 18, 22];
+  for (let i = 0; i < 9; i++) same.push({ x: -2.45 + (i % 3) * 1.75, y: -2.45 + (i / 3 | 0) * 1.75, s: 1.4, h: 1.15, up: 5 });
+  HT.forEach((h, i) => own.push({ x: -2.5 + (i % 5), y: -2.5 + (i / 5 | 0), s: 1, h, hot: BL.includes(i), up: 4 + (i * 7) % 15 }));
+  $('[data-vs=buy]').innerHTML = scene(same); $('[data-vs=build]').innerHTML = scene(own);
+  const drawGrid = () => { const g = $('.vs__grid'); let o = ''; for (let r = 0; r * 19.6 < g.clientHeight + 20; r++) for (let c = 0; c * 68 < g.clientWidth + 68; c++) { const x = c * 68 + (r % 2 ? 34 : 0), y = r * 19.6; o += poly('g', [[x, y - 19.6], [x + 34, y], [x, y + 19.6], [x - 34, y]]); } g.innerHTML = o; };
+  drawGrid(); addEventListener('resize', drawGrid);
+  // cards lean towards the cursor
+  if (!reduce && matchMedia('(hover:hover)').matches) $$('.vs__c').forEach((c) => {
+    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 7).toFixed(2) + 'deg'); c.style.setProperty('--rx', (((e.clientY - r.top) / r.height - 0.5) * -5).toFixed(2) + 'deg'); c.style.setProperty('--mx', (((e.clientX - r.left) / r.width - 0.5) * 18).toFixed(1)); c.style.setProperty('--my', (((e.clientY - r.top) / r.height - 0.5) * 12).toFixed(1)); });
+    c.addEventListener('pointerleave', () => ['--rx', '--ry', '--mx', '--my'].forEach((v) => c.style.removeProperty(v)));
+  });
+  setTimeout(() => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => $('.vs').classList.add('set'), 1900); } }).observe($('.vs')));
+
   $$('[data-step]').forEach((el) => {
     const n = +el.dataset.step; let o = '';
     for (let i = 0; i < n; i++) o += `<g class="${i === n - 1 ? 'hot' : ''}" style="--i:${n + i}">${box(-1.5, -1.5, i * 0.8 - 1.35, 3, 3, 0.8)}</g>`;
