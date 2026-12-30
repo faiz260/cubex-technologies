@@ -60,52 +60,54 @@
   addEventListener('resize', () => { if (innerWidth === lw && innerWidth < 1000) return; lw = innerWidth; layoutPin(); });
   layoutPin(); if (document.fonts) document.fonts.ready.then(layoutPin);
 
-  /* ---------- services: seven panels, one open ---------- */
-  const conveyor = () => {
-    const step = 2.5, c = (x) => box(x, 0, 0, 1, 1, 1), sweep = [at(2, 1, 0), at(2, 1, 1), at(2, 0, 1), at(14, 0, 1), at(14, 0, 0), at(14, 1, 0)].map((p) => p.join()).join(' ');
-    const row = (from, n) => Array.from({ length: n }, (_, i) => c(from + i * step)).join('');
-    return `<svg class="belt" viewBox="-190 -112 426 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><clipPath id="bc"><polygon points="${sweep}"/></clipPath></defs>
-      <polygon class="track" points="${[at(-14, -0.25, 0), at(14, -0.25, 0), at(14, 1.25, 0), at(-14, 1.25, 0)].map((p) => p.join()).join(' ')}"/>
-      <g class="mv">${row(-14, 6)}</g>${box(-0.2, -0.6, 0, 2.2, 2.2, 2.2)}
-      <polygon points="${[at(2, 1, 0), at(2, 1, 1), at(2, 0, 1), at(2, 0, 0)].map((p) => p.join()).join(' ')}" fill="#0b0b0d"/>
-      <g clip-path="url(#bc)"><g class="mv out">${row(1 - step, 7)}</g></g></svg>`;
+  /* ---------- services 1: line icons with one part filled ---------- */
+  const pg = (c, pts) => poly(c, pts.map((p) => at(...p)));
+  const front = (c, x, w, z, h, y) => pg(c, [[x, y, z + h], [x + w, y, z + h], [x + w, y, z], [x, y, z]]); // a rectangle on the left-facing side
+  const ln = (...p) => `<path d="M${p.map((q) => at(...q).map((n) => n.toFixed(1)).join(' ')).join('L')}"/>`;
+  const svg = (vb, s) => `<svg viewBox="${vb}"><defs><linearGradient id="blueL" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f74f2"/><stop offset="1" stop-color="#0044c2"/></linearGradient></defs>${s}</svg>`;
+  const eight = () => { let o = ''; for (const z of [0, 1]) for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) o += x && y && z ? `<g class="f up">${box(x, y, z, 1, 1, 1)}</g>` : box(x, y, z, 1, 1, 1); return o; };
+  const ICONS = {
+    custom: () => svg('-54 -62 124 124', eight()),
+    erp: () => svg('-68 -72 140 140', `<g class="dn">${box(0, 0, -0.2, 2.4, 2.4, 0.45)}</g><g class="f">${box(0, 0, 0.75, 2.4, 2.4, 0.45)}</g><g class="up">${box(0, 0, 1.7, 2.4, 2.4, 0.45)}${ln([1.2, 0, 2.15], [1.2, 2.4, 2.15])}${ln([0, 1.2, 2.15], [2.4, 1.2, 2.15])}</g>`),
+    apps: () => svg('-9 -72 144 144', `${box(0, 0, 0, 3, 0.3, 2.3)}${ln([0, 0.3, 1.9], [3, 0.3, 1.9])}${front('l', 0.25, 0.8, 0.95, 0.65, 0.3)}${ln([1.35, 0.3, 1.45], [2.6, 0.3, 1.45])}${ln([1.35, 0.3, 1.1], [2.2, 0.3, 1.1])}<g class="dn">${box(1.5, 1.2, -0.3, 1.15, 0.22, 2)}${front('f l', 1.62, 0.91, 0.45, 1.05, 1.42)}${ln([1.62, 1.42, 0.2], [2.53, 1.42, 0.2])}</g>`),
   };
-  const bits = () => {
-    let s = 11; const r = (m) => ((s = (s * 9301 + 49297) % 233280) / 233280 - 0.5) * m;
-    return `<div class="bits" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i class="${i === 15 ? 'b' : ''}" style="--x:${r(190).toFixed()}px;--y:${r(150).toFixed()}px;--a:${r(120).toFixed()}deg;--d:${i * 18}ms"></i>`).join('')}</div>`;
-  };
-  const venn = () => `<svg class="venn" viewBox="0 0 440 300" role="img" aria-label="Sales, stock, staff and accounts overlapping around one shared record">${[['Sales', 170, 105, -70, -50, 118, 80, 'middle'], ['Stock', 270, 105, 70, -50, 322, 80, 'middle'], ['Staff', 170, 195, -70, 50, 118, 230, 'middle'], ['Accounts', 270, 195, 70, 50, 322, 230, 'middle']]
-    .map(([n, x, y, dx, dy, tx, ty, a]) => `<g class="c" style="--x:${dx}px;--y:${dy}px"><circle cx="${x}" cy="${y}" r="100"/><text x="${tx}" y="${ty}" text-anchor="${a}">${n}</text></g>`).join('')}<g transform="translate(220 137)"><g class="m hot2">${box(0, 0, 0, 1, 1, 1)}</g></g></svg>`;
-  const line = 'M70 210C190 210 190 130 332 130S470 60 594 60';
-  const P = [
-    { id: 'automation', k: 'dark', n: 'AI automation', t: 'It does the copying, checking and filing. You hear about it when something looks wrong.', p: 'One office task from AED 7,500 + VAT', u: 'ai-automation', a: conveyor() },
-    { id: 'agents', k: 'ice', n: 'AI agents', t: 'They do the legwork on a task, then wait for your yes on anything that matters.', p: 'From AED 18,000 + VAT', u: 'ai-agent-development', a: '<button type="button" class="ok-t" aria-pressed="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Tap to approve</span></button>' },
-    { id: 'whatsapp', k: 'blue', n: 'WhatsApp systems', t: 'A chatbot, a shared team inbox, or a bot that saves messages as records.', p: 'Bots from AED 7,500 + VAT', u: 'whatsapp-automation', a: '<div class="say"><p>Do you have 20 chairs?</p><p>Yes. Where should we deliver them?</p></div>' },
-    { id: 'custom', k: 'grey', n: 'Custom software', t: 'Loose spreadsheets become one tool that fits how you already work.', p: 'From AED 15,000 + VAT', u: 'custom-software-development', a: bits() },
-    { id: 'erp', k: 'dark', n: 'ERP systems', t: 'Sales, stock, staff and accounts finally look at the same numbers.', p: 'From AED 45,000 + VAT', u: 'erp-development', a: venn() },
-    { id: 'crm', k: 'ice', n: 'CRM systems', t: 'Every lead has a next step, so nobody gets forgotten on the way to a sale.', p: 'From AED 15,000 + VAT', u: 'crm-development', a: `<svg class="path" viewBox="0 0 664 280" role="img" aria-label="A lead moving from first message to quote to sale"><path d="${line}"/><path class="go-l" pathLength="1" d="${line}"/><circle class="st" cx="70" cy="210" r="9"/><circle class="st" cx="332" cy="130" r="9"/><circle class="st" cx="594" cy="60" r="9"/><circle class="dot" r="17"/><text x="70" y="256" text-anchor="middle">Lead</text><text x="332" y="176" text-anchor="middle">Quote</text><text x="594" y="106" text-anchor="middle">Won</text></svg>` },
-    { id: 'apps', k: 'blue', n: 'Web and mobile apps', t: 'Portals, bookings and staff apps, or software you sell to other companies.', p: 'First version from AED 25,000 + VAT', u: 'web-mobile-app-development', a: '<div class="ph"><span>Thursday</span><b>11:00</b><em>Booked</em></div>' },
-  ];
-  const panels = $('#panels');
-  panels.innerHTML = P.map((p) => `<article class="pn pn--${p.k}" id="${p.id}"><button type="button" class="pn__tab" aria-expanded="false" aria-controls="${p.id}-in"><span>${p.n}</span></button><div class="pn__in" id="${p.id}-in"><div class="pn__art">${p.a}</div><div class="pn__copy"><h3>${p.n}</h3><p>${p.t}</p><div class="pn__foot"><b class="price">${p.p}</b><a class="more" href="https://www.cubextechnologies.ae/services/${p.u}">Learn more ${arrow}</a></div></div></div></article>`).join('');
-  const pns = $$('.pn', panels);
-  const open = (el) => pns.forEach((p) => { p.classList.toggle('is-open', p === el); p.firstChild.setAttribute('aria-expanded', p === el); p.firstChild.tabIndex = p === el ? -1 : 0; });
-  open(pns[0]);
-  let hv = 0;
-  pns.forEach((p) => {
-    p.firstChild.addEventListener('click', () => open(p));
-    p.addEventListener('pointerenter', (e) => { clearTimeout(hv); if (e.pointerType === 'mouse' && innerWidth > 1240) hv = setTimeout(() => open(p), 110); });
-    p.addEventListener('pointerleave', () => clearTimeout(hv));
+  $$('[data-icon]').forEach((e) => { e.innerHTML = ICONS[e.dataset.icon](); });
+
+  /* ---------- services 2: boxy pattern behind each visual ---------- */
+  const boxy = $$('.boxy');
+  function drawBoxy() {
+    boxy.forEach((el, n) => {
+      const W = el.clientWidth, H = el.clientHeight, a = 34, b = 19.6; let s = 31 + n * 977, o = '';
+      const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+      for (let r = 0; r * b < H + 120; r++) for (let c = -1; c * a * 2 < W + a * 2; c++) {
+        const x = c * a * 2 + (r % 2 ? a : 0), y = r * b, k = rnd(), k2 = rnd();
+        // more blocks towards two opposite corners, a different pair on each visual
+        const u = x / W, v = y / H, d = n % 2 ? Math.abs(u - v) : Math.abs(u + v - 1), up = k < 0.02 + d * d * 0.8, q = (h) => [[x, y - b - h], [x + a, y - h], [x, y + b - h], [x - a, y - h]];
+        if (!up) { o += poly('flat', q(0)); continue; }
+        const h = 14 + Math.round(k2 * 3) * 17;
+        o += `<g class="${k2 > 0.55 ? 'bb' : ''}" style="--t:${(2.6 + k2 * 2).toFixed(1)}s;--o:-${(k * 9).toFixed(1)}s">${poly('l', [[x - a, y - h], [x, y + b - h], [x, y + b + 14], [x - a, y + 14]])}${poly('r', [[x + a, y - h], [x, y + b - h], [x, y + b + 14], [x + a, y + 14]])}${poly('t', q(h))}</g>`;
+      }
+      el.innerHTML = o;
+    });
+  }
+  drawBoxy();
+  let bw = innerWidth; addEventListener('resize', () => { if (innerWidth !== bw) { bw = innerWidth; drawBoxy(); } });
+  $$('.run li,.wa p').forEach((e) => e.style.setProperty('--n', [...e.parentNode.children].indexOf(e)));
+
+  /* ---------- AI agent: approve ---------- */
+  const okB = $('#agentOk');
+  okB.addEventListener('click', () => {
+    const on = okB.getAttribute('aria-pressed') !== 'true'; okB.setAttribute('aria-pressed', on);
+    okB.textContent = on ? '✓ Approved' : 'Approve'; $('#agentMsg').textContent = on ? 'Refund sent, customer told' : 'Over your AED 300 limit';
   });
-  // links to one service open its panel
+
+  /* ---------- links to a dark card also show its description ---------- */
+  const dks = $$('.dk');
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]'), p = a && pns.find((x) => '#' + x.id === a.getAttribute('href'));
-    if (!p) return;
-    e.preventDefault(); open(p);
-    (innerWidth > 1240 ? panels : p).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: innerWidth > 1240 ? 'center' : 'start' });
+    const a = e.target.closest('a[href^="#"]'), t = a && a.getAttribute('href').length > 1 && $(a.getAttribute('href')), d = t && t.closest('.dk');
+    dks.forEach((x) => x.classList.toggle('is-shown', x === d));
+    if (d) { e.preventDefault(); d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
   });
-  const okT = $('.ok-t');
-  okT.addEventListener('click', () => { const on = okT.getAttribute('aria-pressed') !== 'true'; okT.setAttribute('aria-pressed', on); $('span', okT).textContent = on ? 'Approved' : 'Tap to approve'; });
 
   /* ---------- scroll reveal + entry animations ---------- */
   $('#bars').innerHTML = [['WhatsApp bot', 7500], ['AI automation, one task', 7500], ['Custom software', 15000], ['Custom CRM', 15000], ['AI agent', 18000], ['Web app or first version', 25000], ['ERP system', 45000]]

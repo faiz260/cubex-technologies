@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cubex Services</title>
-<meta name="claude:search" content="Design preview of a Services page for a software and AI systems company. Scroll through business problems to see the service that fixes it and its starting price, then open seven panels, one per service, each with a simple animated illustration. White, black and blue with isometric blocks.">
+<meta name="claude:search" content="Design preview of a Services page for a software and AI systems company. Scroll through business problems to see the service that fixes it and its starting price, then see three software services as dark cards and three AI services beside blue isometric visuals. White, black and blue with isometric blocks.">
 <meta name="description" content="Seven services from Cubex Technologies in Dubai, grouped by the problem they fix, with starting prices.">
 <meta name="theme-color" content="#0052df">
 <link rel="icon" href="assets/cubex-icon.svg?v=3" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
 <script>(function(){function z(){var Z=Math.max(1,Math.min(innerWidth/1440,innerHeight/800,1.5));document.documentElement.style.zoom=Z>1.01?Z:''}z();window.cubexZoom=z})();</script>
 <link rel="stylesheet" href="css/styles.css?v=16">
-<link rel="stylesheet" href="css/services.css?v=2">
+<link rel="stylesheet" href="css/services.css?v=3">
 </head>
 <body>
 
@@ -52,14 +52,69 @@
   </div>
 </section>
 
-<!-- SERVICES: seven panels, one open at a time -->
-<section class="sec" id="services">
-  <div class="rails sv-group">
-    <header class="sec-head" data-reveal>
-      <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>WHAT WE BUILD</span></div>
-      <h2 class="h-lg"><span>Seven ways to help.</span> <span class="dim">Start with one.</span></h2>
+<!-- SERVICES 1: systems, dark cards -->
+<section class="sec process systems" id="services">
+  <i class="process__glow"></i>
+  <div class="rails systems__rails">
+    <header class="fit__head" data-reveal>
+      <div class="label"><img src="assets/cubex-icon-light.svg?v=3" alt="" width="16" height="16"><span>SOFTWARE WE BUILD</span></div>
+      <h2 class="h-lg"><span class="lt">The systems you run on,</span><br><span class="dim">built the way you work.</span></h2>
     </header>
-    <div class="panels" id="panels" data-reveal></div>
+    <div class="dks" data-reveal>
+      <article class="dk" id="custom" tabindex="0">
+        <div class="dk__icon" data-icon="custom" aria-hidden="true"></div>
+        <div class="dk__txt"><h3>Custom software</h3><div class="dk__more"><div><p>Approvals, orders and records in one tool, instead of a folder of spreadsheets.</p><b class="price">From AED 15,000 + VAT</b><span class="dk__links"><a class="more" href="https://www.cubextechnologies.ae/services/custom-software-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></span></div></div></div>
+      </article>
+      <article class="dk" id="erp" tabindex="0"><i id="crm"></i>
+        <div class="dk__icon" data-icon="erp" aria-hidden="true"></div>
+        <div class="dk__txt"><h3>ERP and CRM systems</h3><div class="dk__more"><div><p>Sales, stock, accounts and leads in one place, so every team sees the same numbers.</p><b class="price">CRM from AED 15,000 · ERP from 45,000</b><span class="dk__links"><a class="more" href="https://www.cubextechnologies.ae/services/erp-development">ERP <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a><a class="more" href="https://www.cubextechnologies.ae/services/crm-development">CRM <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></span></div></div></div>
+      </article>
+      <article class="dk" id="apps" tabindex="0">
+        <div class="dk__icon" data-icon="apps" aria-hidden="true"></div>
+        <div class="dk__txt"><h3>Web and mobile apps</h3><div class="dk__more"><div><p>Customer portals, bookings and staff apps, or software you sell to other companies.</p><b class="price">First version from AED 25,000 + VAT</b><span class="dk__links"><a class="more" href="https://www.cubextechnologies.ae/services/web-mobile-app-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></span></div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES 2: AI, text beside a blue visual -->
+<section class="sec" id="ai-services">
+  <div class="rails fts">
+    <header class="fit__head" data-reveal>
+      <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>AI THAT DOES THE WORK</span></div>
+      <h2 class="h-lg"><span>Hand over the busywork.</span><br><span class="dim">Keep the final say.</span></h2>
+    </header>
+    <article class="ft" id="automation">
+      <div class="ft__txt" data-reveal>
+        <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>AI AUTOMATION</span></div>
+        <h3>Let the paperwork file itself.</h3>
+        <p>It reads bills, forms and emails, fills in your system, and asks a person when something doesn’t match.</p>
+        <ul><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Reads documents and emails</li><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Checks them against your records</li><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Asks before it guesses</li></ul>
+        <div class="ft__foot"><b class="price">One office task from AED 7,500 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/ai-automation">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+      </div>
+      <div class="ft__art" data-reveal data-go><svg class="boxy" aria-hidden="true"></svg><div class="glassy"><div class="ui"><p class="ui__h">Supplier bill <span>Running</span></p><ol class="run"><li>Read the bill</li><li>Fill in accounts</li><li>Match with the order</li><li class="now">Ask Sara about the total</li><li class="off">Save and file</li></ol><div class="prog"><p>Progress <span>60%</span></p><i></i></div></div></div></div>
+    </article>
+    <article class="ft ft--flip" id="agents">
+      <div class="ft__txt" data-reveal>
+        <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>AI AGENTS</span></div>
+        <h3>Give the job to an agent. Approve the result.</h3>
+        <p>An agent looks things up, makes a decision within your limits, and does the work. Bigger calls wait for you.</p>
+        <ul><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Works inside the systems you use</li><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Follows limits you set</li><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Confirms when the job is done</li></ul>
+        <div class="ft__foot"><b class="price">From AED 18,000 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/ai-agent-development">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+      </div>
+      <div class="ft__art" data-reveal data-go><svg class="boxy" aria-hidden="true"></svg><div class="glassy"><div class="ui"><p class="ui__h">Refund request</p><div class="ref"><b>AED 320</b><span>Noor Trading, order 1042</span></div><p class="ck">Order and payment found</p><p class="ck">Returned within 30 days</p><div class="ui__b"><button type="button" class="btn btn--primary" id="agentOk">Approve</button><p id="agentMsg" aria-live="polite">Over your AED 300 limit</p></div></div></div></div>
+    </article>
+    <article class="ft" id="whatsapp">
+      <div class="ft__txt" data-reveal>
+        <div class="label"><img src="assets/cubex-icon.svg?v=3" alt="" width="16" height="16"><span>WHATSAPP SYSTEMS</span></div>
+        <h3>Answer every message, even the late ones.</h3>
+        <p>A bot replies and collects the details, then hands the chat to your team on the same number.</p>
+        <ul><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Chatbot that collects the details</li><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">One inbox for the whole team</li><li><img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16">Orders saved without retyping</li></ul>
+        <div class="ft__foot"><b class="price">Bots from AED 7,500 + VAT</b><a class="more" href="https://www.cubextechnologies.ae/services/whatsapp-automation">Learn more <img src="assets/arrow-right.svg?v=3" alt="" width="16" height="16"></a></div>
+      </div>
+      <div class="ft__art" data-reveal data-go><svg class="boxy" aria-hidden="true"></svg><div class="glassy"><div class="ui"><p class="ui__h">Your business number</p><div class="wa"><p>Do you have 20 office chairs?</p><p class="o">Yes. Where should we deliver them?</p><p>Business Bay, by Thursday</p><p class="o">Got it. Omar will confirm shortly.</p></div><p class="hand"><i>O</i>Handed to Omar, order saved</p></div></div></div>
+    </article>
+    <p class="note">Names and figures on these screens are sample data.</p>
   </div>
 </section>
 
@@ -170,6 +225,6 @@
   </div>
 </footer>
 
-<script src="js/services.js?v=2" defer></script>
+<script src="js/services.js?v=3" defer></script>
 </body>
 </html>
