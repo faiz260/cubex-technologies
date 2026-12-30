@@ -108,6 +108,9 @@
     dks.forEach((x) => x.classList.toggle('is-shown', x === d));
     if (d) { e.preventDefault(); d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
   });
+  // arriving from another page with #service: the pinned hero changes the page height, so place it again once laid out
+  const land = () => { const t = /^#[\w-]+$/.test(location.hash) && location.hash !== '#top' && $(location.hash); if (!t) return; const d = t.closest('.dk'); if (d) d.classList.add('is-shown'); (d || t).scrollIntoView({ behavior: 'instant', block: d ? 'center' : 'start' }); };
+  land(); addEventListener('load', land, { once: true });
 
   /* ---------- scroll reveal + entry animations ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
