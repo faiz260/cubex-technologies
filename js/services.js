@@ -110,11 +110,6 @@
   });
 
   /* ---------- scroll reveal + entry animations ---------- */
-  $('#bars').innerHTML = [['WhatsApp bot', 7500], ['AI automation, one task', 7500], ['Custom software', 15000], ['Custom CRM', 15000], ['AI agent', 18000], ['Web app or first version', 25000], ['ERP system', 45000]]
-    .map(([n, v], i) => {
-      const h = (v / 45000) * 250, w = 55, d = 31, P = (c, a) => poly(c, a);
-      return `<li class="bar" style="--n:${i};--w:${(v / 450).toFixed(1)}%"><b>${v.toLocaleString('en-US')}</b><svg viewBox="-56 -1 112 ${h + d * 2 + 2}" aria-hidden="true">${P('l', [[-w, d], [0, d * 2], [0, d * 2 + h], [-w, d + h]])}${P('r', [[w, d], [0, d * 2], [0, d * 2 + h], [w, d + h]])}${P('t', [[0, 0], [w, d], [0, d * 2], [-w, d]])}</svg><i></i><span>${n}</span></li>`;
-    }).join('');
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
   $$('[data-reveal]').forEach((e) => io.observe(e));
   const go = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('go'); go.unobserve(e.target); } }), { threshold: 0.35 });
